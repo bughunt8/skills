@@ -22,9 +22,9 @@ commit moving is news rather than a broken build.
 ## Why a source declares `paths` rather than one subdirectory
 
 The first vendored project kept everything under `skills/`. The second,
-job-hunt-skills, has 47 links from its skills into a sibling `guides/` directory
-and more into `templates/`. Copying only `skills/` produces a tree whose internal
-links all point at nothing.
+job-hunt-skills, has 14 links from its skills into a sibling `guides/` directory,
+and its state-layer contracts read the templates by path. Copying only `skills/`
+produces a tree whose internal links all point at nothing.
 
 So a source maps a list of upstream subtrees into its own vendored root, and the
 mapping preserves the relative distance between them. Three kinds:

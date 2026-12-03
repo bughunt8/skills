@@ -8,8 +8,8 @@ This directory is vendored, unmodified, from an upstream project. Do not edit it
 | --- | --- |
 | Upstream project | [HumanLayer show-me credit license](https://github.com/humanlayer/skills) |
 | Upstream path | `.` |
-| Pinned commit | [`ca7c8088db69`](https://github.com/humanlayer/skills/commit/ca7c8088db69e315a8b2deea43820270457f8f3c) |
-| Permalink | https://github.com/humanlayer/skills/tree/ca7c8088db69e315a8b2deea43820270457f8f3c/. |
+| Pinned commit | [`4d69d20f6e9b`](https://github.com/humanlayer/skills/commit/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329) |
+| Permalink | https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/. |
 | Original author | HumanLayer and contributors; show-me credited to Dex Horthy |
 | Upstream licence | MIT |
 | Licence copy | [`../LICENSE.upstream`](../LICENSE.upstream) |

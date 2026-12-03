@@ -7,11 +7,11 @@ This directory is vendored, unmodified, from an upstream project. Do not edit it
 | Field | Value |
 | --- | --- |
 | Upstream project | [job-hunt-skills](https://github.com/Remotivated/job-hunt-skills) |
-| Upstream path | `skills/interview-coach` |
-| Pinned commit | [`5fb238febf14`](https://github.com/Remotivated/job-hunt-skills/commit/5fb238febf14a0b41fb5a8fe7384594ad1f59335) |
-| Permalink | https://github.com/Remotivated/job-hunt-skills/tree/5fb238febf14a0b41fb5a8fe7384594ad1f59335/skills/interview-coach |
+| Upstream path | `plugins/job-hunt-skills/skills/interview-coach` |
+| Pinned commit | [`51e827c5850a`](https://github.com/Remotivated/job-hunt-skills/commit/51e827c5850ae61c6129c4c2888f242ffcf84535) |
+| Permalink | https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/interview-coach |
 | Original author | Remotivated |
-| Upstream licence | MIT, plus OFL-1.1 |
+| Upstream licence | MIT |
 | Licence copy | [`../../LICENSE.upstream`](../../LICENSE.upstream) |
 | Full attribution | [`../../ATTRIBUTION.md`](../../ATTRIBUTION.md) |
 | Content kind | skill |

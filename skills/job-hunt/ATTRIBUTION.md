@@ -3,7 +3,7 @@
 # Attribution: job-hunt-skills
 
 Everything in this directory was copied from [job-hunt-skills](https://github.com/Remotivated/job-hunt-skills) at commit
-[`5fb238febf14a0b41fb5a8fe7384594ad1f59335`](https://github.com/Remotivated/job-hunt-skills/commit/5fb238febf14a0b41fb5a8fe7384594ad1f59335), pinned on 2026-08-25.
+[`51e827c5850ae61c6129c4c2888f242ffcf84535`](https://github.com/Remotivated/job-hunt-skills/commit/51e827c5850ae61c6129c4c2888f242ffcf84535), pinned on 2026-12-04.
 
 - **Upstream project:** <https://github.com/Remotivated/job-hunt-skills>
 - **Original author:** Remotivated
@@ -15,51 +15,42 @@ No functional changes were made to the vendored content. This repository adds on
 `PROVENANCE.md` per vendored directory, a `.vendor-owned.json` ownership record, and this
 file.
 
-## Additional licences inside this import
-
-The primary licence above does not cover every file here. These do.
-
-| Files | Licence | Copyright | Licence text |
-| --- | --- | --- | --- |
-| `templates/fonts/*.ttf` | OFL-1.1 | Copyright 2022 The Gelasio Project Authors (https://github.com/SorkinType/Gelasio) | [`LICENSE.fonts-OFL-1.1.txt`](./LICENSE.fonts-OFL-1.1.txt) |
-
 ## Layout
 
 Upstream subtrees are mapped so that the relative links inside them keep resolving.
 
 | Upstream path | Vendored to | Kind |
 | --- | --- | --- |
-| `skills` | [`skills/`](./skills) | skill-collection |
-| `guides` | [`guides/`](./guides) | support |
-| `templates` | [`templates/`](./templates) | support |
-| `scripts` | [`scripts/`](./scripts) | support |
+| `plugins/job-hunt-skills/skills` | [`skills/`](./skills) | skill-collection |
+| `plugins/job-hunt-skills/guides` | [`guides/`](./guides) | support |
+| `plugins/job-hunt-skills/templates` | [`templates/`](./templates) | support |
 
-## Imported skills from `skills` (11)
+## Imported skills from `plugins/job-hunt-skills/skills` (12)
 
 | Skill | Upstream permalink |
 | --- | --- |
-| [`claim-check`](./skills/claim-check/) | [`skills/claim-check`](https://github.com/Remotivated/job-hunt-skills/tree/5fb238febf14a0b41fb5a8fe7384594ad1f59335/skills/claim-check) |
-| [`company-research`](./skills/company-research/) | [`skills/company-research`](https://github.com/Remotivated/job-hunt-skills/tree/5fb238febf14a0b41fb5a8fe7384594ad1f59335/skills/company-research) |
-| [`cover-letter`](./skills/cover-letter/) | [`skills/cover-letter`](https://github.com/Remotivated/job-hunt-skills/tree/5fb238febf14a0b41fb5a8fe7384594ad1f59335/skills/cover-letter) |
-| [`get-started`](./skills/get-started/) | [`skills/get-started`](https://github.com/Remotivated/job-hunt-skills/tree/5fb238febf14a0b41fb5a8fe7384594ad1f59335/skills/get-started) |
-| [`interview-coach`](./skills/interview-coach/) | [`skills/interview-coach`](https://github.com/Remotivated/job-hunt-skills/tree/5fb238febf14a0b41fb5a8fe7384594ad1f59335/skills/interview-coach) |
-| [`interviewing`](./skills/interviewing/) | [`skills/interviewing`](https://github.com/Remotivated/job-hunt-skills/tree/5fb238febf14a0b41fb5a8fe7384594ad1f59335/skills/interviewing) |
-| [`linkedin-optimizer`](./skills/linkedin-optimizer/) | [`skills/linkedin-optimizer`](https://github.com/Remotivated/job-hunt-skills/tree/5fb238febf14a0b41fb5a8fe7384594ad1f59335/skills/linkedin-optimizer) |
-| [`proof-asset-creator`](./skills/proof-asset-creator/) | [`skills/proof-asset-creator`](https://github.com/Remotivated/job-hunt-skills/tree/5fb238febf14a0b41fb5a8fe7384594ad1f59335/skills/proof-asset-creator) |
-| [`resume-auditor`](./skills/resume-auditor/) | [`skills/resume-auditor`](https://github.com/Remotivated/job-hunt-skills/tree/5fb238febf14a0b41fb5a8fe7384594ad1f59335/skills/resume-auditor) |
-| [`resume-builder`](./skills/resume-builder/) | [`skills/resume-builder`](https://github.com/Remotivated/job-hunt-skills/tree/5fb238febf14a0b41fb5a8fe7384594ad1f59335/skills/resume-builder) |
-| [`resume-tailor`](./skills/resume-tailor/) | [`skills/resume-tailor`](https://github.com/Remotivated/job-hunt-skills/tree/5fb238febf14a0b41fb5a8fe7384594ad1f59335/skills/resume-tailor) |
+| [`claim-check`](./skills/claim-check/) | [`plugins/job-hunt-skills/skills/claim-check`](https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/claim-check) |
+| [`company-research`](./skills/company-research/) | [`plugins/job-hunt-skills/skills/company-research`](https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/company-research) |
+| [`cover-letter`](./skills/cover-letter/) | [`plugins/job-hunt-skills/skills/cover-letter`](https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/cover-letter) |
+| [`get-started`](./skills/get-started/) | [`plugins/job-hunt-skills/skills/get-started`](https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/get-started) |
+| [`interview-coach`](./skills/interview-coach/) | [`plugins/job-hunt-skills/skills/interview-coach`](https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/interview-coach) |
+| [`interviewing`](./skills/interviewing/) | [`plugins/job-hunt-skills/skills/interviewing`](https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/interviewing) |
+| [`linkedin-optimizer`](./skills/linkedin-optimizer/) | [`plugins/job-hunt-skills/skills/linkedin-optimizer`](https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/linkedin-optimizer) |
+| [`opportunity-evaluator`](./skills/opportunity-evaluator/) | [`plugins/job-hunt-skills/skills/opportunity-evaluator`](https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/opportunity-evaluator) |
+| [`proof-asset-creator`](./skills/proof-asset-creator/) | [`plugins/job-hunt-skills/skills/proof-asset-creator`](https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/proof-asset-creator) |
+| [`resume-auditor`](./skills/resume-auditor/) | [`plugins/job-hunt-skills/skills/resume-auditor`](https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/resume-auditor) |
+| [`resume-builder`](./skills/resume-builder/) | [`plugins/job-hunt-skills/skills/resume-builder`](https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/resume-builder) |
+| [`resume-tailor`](./skills/resume-tailor/) | [`plugins/job-hunt-skills/skills/resume-tailor`](https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/skills/resume-tailor) |
 
-Also imported from `skills`, carrying no `SKILL.md` and therefore not skills: `_shared`.
+Also imported from `plugins/job-hunt-skills/skills`, carrying no `SKILL.md` and therefore not skills: `_shared`.
 
 ## Known limitations of this import
 
 - DOCX and PDF export is not vendored. `scripts/export-documents.mjs` needs a checked-in 1.9 MB Node dependency bundle plus a pinned Typst binary, and this repository has no Node CI to keep either honest. Everything the skills do in Markdown works without it. For ATS-safe DOCX and PDF output, clone the upstream repository and run it there.
-- `scripts/scaffold-state.mjs` and `scripts/profile-strength.mjs` ARE vendored. Both import only `node:fs`, `node:path` and `node:url`, so they run on any Node 18+ with nothing installed. They are vendored because `get-started` calls the scaffolder its "Preferred" path and `_shared/state-layer.md` says the skills run it; omitting them guaranteed a file-not-found for anyone following the primary instruction.
 - The skills expect a `my-documents/` state layer in the user's own working directory, described in `skills/_shared/state-layer.md`. That is the user's data and is deliberately not vendored. Run the `get-started` skill to create it.
 - `skills/_shared/` holds a shared instruction contract rather than a skill, so it carries no SKILL.md and is exempt from the per-skill provenance rule. It is imported and provenance-stamped as a shared support directory.
 - Upstream's own contributor checks (`check-internal-links.py`, `test_skill_contracts.py`, the export tests) are not vendored. Link integrity of the vendored subset is instead enforced here by `scripts/check_links.py` in CI.
 
 ## Notes
 
-The upstream skills carry 47 links to ../_shared/state-layer.md and further links to ../../guides/ and templates/. Copying only skills/ would leave every one of those links pointing at nothing, so guides/, templates/ and the two dependency-free helper scripts are mapped alongside at the same relative distance and the links resolve unchanged. This is why a manifest source declares a list of paths rather than one subdirectory.
+The skills carry 14 Markdown links into ../../guides/, and each bundled state-layer contract reads the resume and cover-letter templates from ../../templates/ by path. Copying only skills/ would leave those targets missing, so guides/ and templates/ are mapped alongside at the same relative distance and the links resolve unchanged. This is why a manifest source declares a list of paths rather than one subdirectory. Since upstream's v0.3 restructure, the skill and guide trees live under plugins/job-hunt-skills/; the manifest maps that prefix, not the old repository-root directories. The optional tools companion is not vendored: state-layer section 14 hands its steps to companion skills by name, and the written procedures are complete without them.

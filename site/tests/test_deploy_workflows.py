@@ -226,6 +226,9 @@ def check_refresh_candidate_validation(workflows):
                 if "actions/checkout@" in step.get("uses", "")]
     require(len(checkout) == 1 and checkout[0].get("with", {}).get("fetch-depth") == 0,
             "refresh history scan requires a full initial checkout")
+    require(checkout[0].get("with", {}).get("ref") == "staging",
+            "refresh must check out staging: the schedule runs from the default "
+            "branch, and a main checkout would open a pull request that reverts staging")
     require(not any("actions/checkout@" in step.get("uses", "")
                     or re.search(r"git\s+(?:reset|checkout|restore|clean)\b",
                                  step.get("run", "")) for step in candidate_steps),
@@ -270,6 +273,15 @@ def check_vendor_sync_contract(workflow):
     label = VENDOR_SYNC
     job = get_job(workflow, "sync", label)
     steps = job.get("steps", [])
+
+    checkouts = [step for step in steps
+                 if str(step.get("uses", "")).startswith("actions/checkout@")]
+    require(len(checkouts) == 1, f"{label}: expected exactly one checkout")
+    require(checkouts[0].get("with", {}).get("ref") == "staging",
+            f"{label}: must check out staging; the schedule runs from the default "
+            "branch, and a main checkout would open a pull request that reverts staging")
+    require(checkouts[0].get("with", {}).get("persist-credentials") is False,
+            f"{label}: checkout must not persist credentials")
 
     rebuild = find_step(job, "site/build.py --write", label)
     blocking(rebuild, f"{label} rebuild", allow_if=True)
@@ -739,6 +751,25 @@ class WorkflowContractTests(unittest.TestCase):
                             (*path, "with", "add-paths"),
                             ["site/index.html", "site/data.js"],
                             r"add-paths must keep site/intro\.html")
+
+    def test_vendor_sync_checks_out_staging(self):
+        steps = self.workflows[VENDOR_SYNC]["jobs"]["sync"]["steps"]
+        index = next(i for i, step in enumerate(steps)
+                     if str(step.get("uses", "")).startswith("actions/checkout@"))
+        path = (VENDOR_SYNC, "jobs", "sync", "steps", index)
+        self.prove_mutation("vendor sync checks out main", (*path, "with", "ref"),
+                            "main", "must check out staging")
+        self.prove_mutation("vendor sync checkout persists credentials",
+                            (*path, "with", "persist-credentials"), True,
+                            "must not persist credentials")
+
+    def test_refresh_checks_out_staging(self):
+        steps = self.workflows[REFRESH]["jobs"]["refresh"]["steps"]
+        index = next(i for i, step in enumerate(steps)
+                     if str(step.get("uses", "")).startswith("actions/checkout@"))
+        path = (REFRESH, "jobs", "refresh", "steps", index)
+        self.prove_mutation("refresh checks out main", (*path, "with", "ref"),
+                            "main", "must check out staging")
 
     def test_vendor_sync_rebuilds_and_checks_the_page(self):
         rebuild = self.step_path(VENDOR_SYNC, "sync", "site/build.py --write")

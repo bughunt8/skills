@@ -49,9 +49,13 @@ jobs:
       # persist-credentials: false so a token is never left in .git/config. The
       # sync copies files from an upstream repository, and a predictable
       # credential file is exactly what a hostile upstream would aim at.
+      # The schedule runs this file from the default branch, but the manifest and
+      # the pull request base live on staging. Checking out main here would open a
+      # pull request that reverts every change staging has and main does not.
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: staging
           persist-credentials: false
 
       - name: Set up Python
