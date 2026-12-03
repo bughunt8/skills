@@ -17,7 +17,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : undefined,
+  // Camera and long-task specs assert animation timing. Playwright's default
+  // worker count (half the cores) starves those assertions on large machines,
+  // so cap local runs; CI pins --workers=1 explicitly.
+  workers: process.env.CI ? 2 : 4,
   reporter: process.env.CI
     ? [["github"], ["html", { open: "never" }], ["list"]]
     : [["list"]],
