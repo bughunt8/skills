@@ -3,7 +3,6 @@
   "source": "job-hunt",
   "paths": [
     "guides",
-    "scripts",
     "skills/_shared",
     "skills/claim-check",
     "skills/company-research",

@@ -179,10 +179,10 @@ there. Full list of limitations:
 14 Markdown links point into `guides/`, and each bundled state-layer contract reads the three
 resume and cover-letter templates from `templates/` by path. Copying only `skills/` would leave
 those targets missing.
-`scripts/scaffold-state.mjs`, `scripts/profile-strength.mjs` and the `scripts/workspace.mjs`
-helper the scaffolder imports are vendored too: all three import only `node:fs`, `node:path`
-and `node:url`, and `get-started` calls the scaffolder its preferred path, so omitting them
-guaranteed a file-not-found for anyone following the instruction as written.
+The optional Job Hunt Skills Tools companion (workspace scaffolding, tracker helpers, and
+Word/PDF export) is not vendored. Upstream's written procedures are complete without it:
+the skills hand those steps to companion skills by name, and derive the same results
+natively when the companion is not installed.
 
 ## Skill index
 
