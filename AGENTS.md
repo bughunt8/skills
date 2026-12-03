@@ -228,9 +228,10 @@ docs/skill-library.html        static prototype rendering the solutions
   Do not "fix" it in place.
 - **Some vendored skills assume a Cursor-style multi-model runner** (`poteto-mode`,
   `setup-pstack`, `arena`). The discipline is portable; the model names are not.
-- **A vendored source can map several upstream subtrees, not one.** job-hunt-skills has 47
-  links from its skills into a sibling `guides/` directory. The manifest maps `skills/`,
-  `guides/` and `templates/` at the same relative distance so those links keep resolving.
+- **A vendored source can map several upstream subtrees, not one.** job-hunt-skills has 14
+  links from its skills into a sibling `guides/` directory, and its state-layer contracts read
+  the templates by path. The manifest maps the plugin's `skills/`, `guides/` and `templates/`
+  subtrees at the same relative distance so those targets keep resolving.
   If you add a source, check its internal links before assuming `skills/` is self-contained.
 - **`skills/job-hunt/skills/_shared/` has no SKILL.md** and is not a skill. It holds the
   shared state-layer contract. It is exempt from the per-skill provenance rule by design.

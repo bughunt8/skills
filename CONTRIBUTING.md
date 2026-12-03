@@ -68,9 +68,9 @@ evidence to collect and the reviews. The steps below are the contract it enforce
 
    **Check the upstream links before you assume `skills/` is self-contained.** A source
    declares a list of `paths`, not one subdirectory, because that assumption already failed
-   once: job-hunt-skills has 47 links from its skills into a sibling `guides/` directory and
-   more into `templates/`. Map every subtree the skills link into, at the same relative
-   distance, and the links keep resolving. Use `kind: "skill-collection"` for a directory of
+   once: job-hunt-skills has 14 links from its skills into a sibling `guides/` directory,
+   and its bundled state-layer contracts read the templates by path. Map every subtree the
+   skills link into, at the same relative distance, and the links keep resolving. Use `kind: "skill-collection"` for a directory of
    skill directories and `kind: "support"` for a subtree that is only linked into.
 
    Verify it afterwards. Every relative Markdown link inside the vendored tree must resolve:
