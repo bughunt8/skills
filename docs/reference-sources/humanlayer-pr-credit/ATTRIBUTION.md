@@ -3,7 +3,7 @@
 # Attribution: HumanLayer show-me credit license
 
 Everything in this directory was copied from [HumanLayer show-me credit license](https://github.com/humanlayer/skills) at commit
-[`ca7c8088db69e315a8b2deea43820270457f8f3c`](https://github.com/humanlayer/skills/commit/ca7c8088db69e315a8b2deea43820270457f8f3c), pinned on 2026-10-05.
+[`4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`](https://github.com/humanlayer/skills/commit/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329), pinned on 2026-12-04.
 
 - **Upstream project:** <https://github.com/humanlayer/skills>
 - **Original author:** HumanLayer and contributors; show-me credited to Dex Horthy
