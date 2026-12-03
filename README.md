@@ -179,10 +179,10 @@ there. Full list of limitations:
 14 Markdown links point into `guides/`, and each bundled state-layer contract reads the three
 resume and cover-letter templates from `templates/` by path. Copying only `skills/` would leave
 those targets missing.
-`scripts/scaffold-state.mjs` and `scripts/profile-strength.mjs` are vendored too: both import
-only `node:fs`, `node:path` and `node:url`, and `get-started` calls the scaffolder its preferred
-path, so omitting them guaranteed a file-not-found for anyone following the instruction as
-written.
+`scripts/scaffold-state.mjs`, `scripts/profile-strength.mjs` and the `scripts/workspace.mjs`
+helper the scaffolder imports are vendored too: all three import only `node:fs`, `node:path`
+and `node:url`, and `get-started` calls the scaffolder its preferred path, so omitting them
+guaranteed a file-not-found for anyone following the instruction as written.
 
 ## Skill index
 
