@@ -35,6 +35,15 @@ That is the whole workflow; there is no build toolchain and no dependencies. See
 
 ## Engineering Skills
 
+### Codebase analysis without an application dependency
+
+[openheart-analysis](skills/engineering/openheart-analysis/SKILL.md) translates
+source into traceable AST, activity/ACT, UML and compiler-analysis views, with
+JSON datasets, Mermaid/PlantUML and report templates. It adapts the workflow of
+Ahmad Hassan's OpenHeart as an independent skill, not an installation or binary
+wrapper. Read the [integration and qualification report](docs/openheart-integration.md)
+for the source pin, format limits, tests and independent review.
+
 **User-invoked**
 
 - **[ask-matt](./skills/engineering/ask-matt/SKILL.md)** — Ask which skill or flow fits your situation.
@@ -45,6 +54,9 @@ That is the whole workflow; there is no build toolchain and no dependencies. See
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)** — Turn the current conversation into a spec.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** — Break any plan into tracer-bullet tickets.
 - **[implement](./skills/engineering/implement/SKILL.md)** — Build the work described by a spec or set of tickets.
+- [implement-spec](./skills/engineering/implement-spec/SKILL.md): Coordinate ready tickets in isolated worktrees and review the integrated result.
+- [retro](./skills/engineering/retro/SKILL.md): Propose improvements to the agent environment after a session.
+- [github-repository-setup](./skills/engineering/github-repository-setup/SKILL.md): Plan-first repository governance, GitHub Issues/PRs and AGENTS-only agent setup. Also recognizes setup-github-repository requests.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)** — Plan a huge chunk of work as a shared map of decision tickets.
 - **[impeccable](./skills/engineering/impeccable/SKILL.md)** — Direct and improve frontend UX and visual design.
 
@@ -58,12 +70,21 @@ That is the whole workflow; there is no build toolchain and no dependencies. See
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)** — Shared discipline for designing deep modules.
 - **[togaf-adm-architecture-guidance](./skills/engineering/togaf-adm-architecture-guidance/SKILL.md)** — Apply TOGAF ADM for enterprise architecture planning, governance, and transition planning.
 - **[code-review](./skills/engineering/code-review/SKILL.md)** — Two-axis review of the diff since a fixed point.
-- **[resolving-merge-conflicts](./skills/engineering/resolving-merge-conflicts/SKILL.md)** — Work through an in-progress git merge or rebase conflict.
+- **[vendor-import](./skills/engineering/vendor-import/SKILL.md)** — Import an external skills repository through the vendor pipeline.
+- [pr](./skills/engineering/pr/SKILL.md): Draft Summary, before/after Evidence and Merge Danger for a PR.
+- [resolving-merge-conflicts](./skills/engineering/resolving-merge-conflicts/SKILL.md): Retained legacy skill, no longer part of Matt's stable v1.3.1 release.
 - **[strict-api](./skills/engineering/strict-api/SKILL.md)** — Verify APIs against the user's installed version before writing code.
 - **[wizard](./skills/engineering/wizard/SKILL.md)** — Generate an interactive bash wizard for manual steps.
 - **[togaf-advisor](./skills/engineering/togaf-advisor/SKILL.md)** — TOGAF 10-grounded enterprise architecture decision support. [Upstream source and attribution](./skills/engineering/togaf-advisor/ATTRIBUTION.md).
-- **[github-repository-setup](./skills/engineering/github-repository-setup/SKILL.md)** — Audit and incrementally set up GitHub repositories with governance, quality, CI, release, security, and deployment automation. [Upstream source and attribution](./skills/engineering/github-repository-setup/ATTRIBUTION.md).
 - **[architecture-diagrams](./skills/engineering/architecture-diagrams/SKILL.md)** — Render architecture, workflow, data-flow, sequence and lifecycle diagrams as explorable standalone HTML with inline SVG, from a small validated JSON document. Zero dependencies, Python standard library only. [Upstream inspiration and attribution](./skills/engineering/architecture-diagrams/ATTRIBUTION.md).
+
+Matt's [v1.3.1 migration guide](docs/matt-pocock-v1.3.1.md) records that
+release's 27 stable skills and companion resources. The
+[tracking guide](docs/matt-pocock-tracking.md) records the current release.
+Read [.agents/invocation.md](.agents/invocation.md)
+for human-only commands, exact-provider resolution and native approval overrides.
+The requested `/grill-me-with-docs` is a human alias for `/grill-with-docs`;
+hosts without alias expansion must use the canonical command.
 
 ## Design Skills
 
@@ -154,22 +175,20 @@ export, clone [the upstream repository](https://github.com/Remotivated/job-hunt-
 there. Full list of limitations:
 [`skills/job-hunt/ATTRIBUTION.md`](./skills/job-hunt/ATTRIBUTION.md).
 
-`guides/` and `templates/` are vendored alongside the skills because 47 links inside them point
-that way. Copying only `skills/` would leave every one of those links broken.
-`scripts/scaffold-state.mjs` and `scripts/profile-strength.mjs` are vendored too: both import
-only `node:fs`, `node:path` and `node:url`, and `get-started` calls the scaffolder its preferred
-path, so omitting them guaranteed a file-not-found for anyone following the instruction as
-written.
-
-The Gelasio fonts under `templates/fonts/` are SIL Open Font License 1.1, not MIT. The import's
-primary licence does not cover them, and
-[`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) says so.
+`guides/` and `templates/` are vendored alongside the skills because the skills link into them:
+14 Markdown links point into `guides/`, and each bundled state-layer contract reads the three
+resume and cover-letter templates from `templates/` by path. Copying only `skills/` would leave
+those targets missing.
+The optional Job Hunt Skills Tools companion (workspace scaffolding, tracker helpers, and
+Word/PDF export) is not vendored. Upstream's written procedures are complete without it:
+the skills hand those steps to companion skills by name, and derive the same results
+natively when the companion is not installed.
 
 ## Skill index
 
 <!-- BEGIN GENERATED: skill-index (scripts/generate_index.py) -->
 
-**481 skills** across 23 directories. Counts and licence pins on this page are generated by [`scripts/generate_index.py`](./scripts/generate_index.py) and verified in CI, so they cannot drift from the tree.
+**756 skills** across 28 directories. Counts and licence pins on this page are generated by [`scripts/generate_index.py`](./scripts/generate_index.py) and verified in CI, so they cannot drift from the tree.
 
 ### Skill domains
 
@@ -181,7 +200,7 @@ primary licence does not cover them, and
 | [`commercial`](./skills/commercial/) | 8 | Pricing, deal desk, partnerships, commercial policy, and forecasting. |
 | [`compliance-os`](./skills/compliance-os/) | 9 | Compliance controls, evidence, and audit-readiness workflows. |
 | [`design`](./skills/design/) | 24 | Frontend taste, visual design direction, design systems, and image-generation briefs. |
-| [`engineering`](./skills/engineering/) | 110 | Advanced engineering, reliability, security, infrastructure, and agent-development skills. |
+| [`engineering`](./skills/engineering/) | 118 | Advanced engineering, reliability, security, infrastructure, and agent-development skills. |
 | [`engineering-team`](./skills/engineering-team/) | 51 | Core engineering roles across architecture, frontend, backend, QA, DevOps, security, data, and AI. |
 | [`finance`](./skills/finance/) | 4 | Financial analysis, SaaS metrics, and investment advisory. |
 | [`loop-library`](./skills/loop-library/) | 1 | Discovering, auditing, adapting, and designing bounded agent loops. |
@@ -193,7 +212,7 @@ primary licence does not cover them, and
 | [`project-management`](./skills/project-management/) | 9 | Project, agile, Jira, Confluence, and Atlassian workflows. |
 | [`ra-qm-team`](./skills/ra-qm-team/) | 19 | Regulatory affairs, quality management, and risk workflows. |
 | [`research`](./skills/research/) | 9 | Academic and deep-research workflows. |
-| [`research-ops`](./skills/research-ops/) | 5 | Clinical, financial, market, and product research operations. |
+| [`research-ops`](./skills/research-ops/) | 6 | Clinical, financial, market, and product research operations. |
 | [`start-github-repo`](./skills/start-github-repo/) | 1 | Greenfield repository scaffolder with a PRD/TRD/ADR document spine and a traceability matrix. |
 
 ### Vendored collections
@@ -202,12 +221,32 @@ Imported verbatim from an upstream project, refreshed automatically every two we
 
 | Collection | Skills | Upstream | Licence | Pinned commit | Attribution |
 | --- | ---: | --- | --- | --- | --- |
-| [`i-have-adhd`](./skills/i-have-adhd/) | 1 | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | MIT | [`839872f9d1cd`](https://github.com/ayghri/i-have-adhd/commit/839872f9d1cd634fed642b4589ce7226199cc15f) | [attribution](./skills/i-have-adhd/ATTRIBUTION.md) |
-| [`job-hunt`](./skills/job-hunt/) | 11 | [job-hunt-skills](https://github.com/Remotivated/job-hunt-skills) | MIT | [`74fe9165e1eb`](https://github.com/Remotivated/job-hunt-skills/commit/74fe9165e1eb5c7f6052bf665a54c5cfb81e0960) | [attribution](./skills/job-hunt/ATTRIBUTION.md) |
-| [`pstack`](./skills/pstack/) | 46 | [pstack](https://github.com/backnotprop/pstack) | MIT | [`124f622bcaea`](https://github.com/backnotprop/pstack/commit/124f622bcaeac490e7e9dac6af83f3ef9611d554) | [attribution](./skills/pstack/ATTRIBUTION.md) |
+| [`financeskills`](./skills/financeskills/) | 48 | [financeskills](https://github.com/GAJETOso/financeskills) | MIT | [`b0c6239e339c`](https://github.com/GAJETOso/financeskills/commit/b0c6239e339c1865c54bd2bb4cd4c1974120f1b8) | [attribution](./skills/financeskills/ATTRIBUTION.md) |
+| [`gtm-skills`](./skills/gtm-skills/) | 203 | [gtm-skills](https://github.com/LeadMagic/gtm-skills) | MIT | [`2b7ec0f9e704`](https://github.com/LeadMagic/gtm-skills/commit/2b7ec0f9e7044f46e4c77b536f486303fd863e28) | [attribution](./skills/gtm-skills/ATTRIBUTION.md) |
+| [`i-have-adhd`](./skills/i-have-adhd/) | 1 | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | MIT | [`cac5dd3efd9e`](https://github.com/ayghri/i-have-adhd/commit/cac5dd3efd9edbc241056c5059e0d7cf6da89311) | [attribution](./skills/i-have-adhd/ATTRIBUTION.md) |
+| [`jev-skill`](./skills/jev-skill/) | 5 | [jev-skill](https://github.com/wuyoscar/jev-skill) | MIT | [`86b19a2c9856`](https://github.com/wuyoscar/jev-skill/commit/86b19a2c9856cc908ad29b5cf02ff1c4e7323c09) | [attribution](./skills/jev-skill/ATTRIBUTION.md) |
+| [`job-hunt`](./skills/job-hunt/) | 12 | [job-hunt-skills](https://github.com/Remotivated/job-hunt-skills) | MIT | [`51e827c5850a`](https://github.com/Remotivated/job-hunt-skills/commit/51e827c5850ae61c6129c4c2888f242ffcf84535) | [attribution](./skills/job-hunt/ATTRIBUTION.md) |
+| [`mckinsey-problem-solving`](./skills/mckinsey-problem-solving/) | 1 | [McKinsey Problem Solving](https://github.com/succtorlin/mckinsey-problem-solving-skill) | MIT | [`c87cac100072`](https://github.com/succtorlin/mckinsey-problem-solving-skill/commit/c87cac1000720bb135d87888e9d4db50bd6f0fa3) | [attribution](./skills/mckinsey-problem-solving/ATTRIBUTION.md) |
+| [`pstack`](./skills/pstack/) | 53 | [pstack](https://github.com/backnotprop/pstack) | MIT | [`f9979ee91521`](https://github.com/backnotprop/pstack/commit/f9979ee91521d0aaeadf7354f0b15c08f8a231fe) | [attribution](./skills/pstack/ATTRIBUTION.md) |
+| [`rederive`](./skills/rederive/) | 1 | [rederive](https://github.com/EricJujianZou/rederive) | MIT | [`329f9c915944`](https://github.com/EricJujianZou/rederive/commit/329f9c915944272f4f63954220f5d00a5c342270) | [attribution](./skills/rederive/ATTRIBUTION.md) |
 
 <!-- END GENERATED: skill-index -->
 
+
+## Spec-driven development
+
+[spec-driven-development](skills/engineering/spec-driven-development/SKILL.md)
+turns an approved feature into behavioral requirements, technical design,
+invariants, observability and dependency-ordered TDD tasks. It includes all nine
+`.specs/` templates, safe scaffolding, structural checks, and an independent
+review protocol. Existing PRD/TRD and other specification layouts can be mapped
+instead of duplicated.
+
+Read the [usage guide](skills/engineering/spec-driven-development/README.md) and
+[source analysis](skills/engineering/spec-driven-development/references/source-analysis.md)
+for the integration of Jaydoubleu, Zach Lloyd and Addy Osmani with Ronald Ng's
+artifact contract. The older `spec-driven-workflow` and its scripts are preserved.
+The new checks do not claim that well-formed Markdown proves correct software.
 
 ## Repository layout
 
@@ -234,8 +273,12 @@ Read [CONTRIBUTING.md](./CONTRIBUTING.md) first. Three rules matter most:
 
 1. Never hand-edit anything under a vendored directory. Change the manifest and re-run the sync.
 2. Never hand-edit the generated index or `THIRD_PARTY_NOTICES.md`. Run the generator.
-3. Every import from someone else's work needs a licence, an author, and a commit-pinned link
-   before it is merged.
+3. Every import from someone else's work needs a licence (or recorded licence evidence), an
+   author, and a commit-pinned link before it is merged.
+
+The Matt Pocock release is tracked by
+[`scripts/track_matt_release.py`](./scripts/track_matt_release.py); see the
+[tracking guide](./docs/matt-pocock-tracking.md).
 
 Run the same checks CI runs. All offline, standard library plus PyYAML, nothing else to install:
 

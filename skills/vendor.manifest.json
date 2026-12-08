@@ -3,6 +3,67 @@
   "$comment": "Single source of truth for every directory in this repository that is vendored from an upstream project. scripts/sync_vendor.py reads this file to perform both the initial import and every scheduled refresh, so an import and an update take exactly the same code path. Do not hand-edit vendored directories: change the manifest, then re-run the script. A source maps a list of upstream subtrees into its own vendored root, preserving the relative distance between them so links inside the vendored content keep resolving. kind=skill-collection tracks each child directory individually; kind=support copies a linked-into subtree whole.",
   "sources": [
     {
+      "id": "openheart-reference",
+      "name": "OpenHeart",
+      "repo": "https://github.com/AhmadHassan-BTed/OpenHeart",
+      "homepage": "https://github.com/AhmadHassan-BTed/OpenHeart",
+      "author": "Ahmad Hassan (B-Ted); copyright notice: OpenHeart Contributors",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "0bf962fc06e975e9ea7610242b8997b1391fec05",
+      "expected_commit": "0bf962fc06e975e9ea7610242b8997b1391fec05",
+      "dest": "skills/engineering/openheart-analysis/references/upstream",
+      "paths": [
+        {
+          "from": "",
+          "to": "source",
+          "kind": "support",
+          "file_include": [
+            "src/main.rs",
+            "src/core/types/*.rs",
+            "src/scpg/diagram/common.rs",
+            "src/scpg/diagram/factory.rs",
+            "src/scpg/diagram/export/*.rs",
+            "src/uma/types.rs",
+            "src/uma/behavioral/timing_diagram.rs",
+            "src/uma/structural/object_diagram.rs",
+            "src/tra/types.rs",
+            "src/psa/types.rs",
+            "src/ingestion/adapter/registry.rs",
+            "src/ast/adapter/registry.rs",
+            "src/symbol/adapter/mod.rs",
+            "docs/uml_derivation.md",
+            "examples/test_patterns_codebase/com/patterns/behavioral/observer/*.java",
+            "scripts/generate_diagrams.py",
+            "scripts/test_ruthless_popular_datasets.py",
+            "ruthless_verify.py",
+            "ruthless_config.json",
+            "web/diagrams/manifest.json",
+            "web/diagrams/class.json",
+            "web/diagrams/class.mmd",
+            "web/diagrams/class.puml",
+            "web/diagrams/activity.json",
+            "web/diagrams/activity.mmd",
+            "web/diagrams/activity.puml",
+            "web/diagrams/sequence.json",
+            "web/diagrams/sequence.mmd",
+            "web/diagrams/sequence.puml"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        }
+      ],
+      "limitations": [
+        "This is a deliberately selected, non-routable source reference, not the complete OpenHeart application and not an upstream skill.",
+        "Do not execute bundled Rust or Python source snapshots. The authored skill runs only its own scripts and does not require the upstream server or compiler.",
+        "A pinned reference does not qualify language coverage, numerical claims, benchmark results or synthetic upstream projections.",
+        "This is an immutable commit reference with no automatic refresh cadence. Updates are manual and require an explicit ref, expected_commit and pinned_commit change plus source-fidelity and adversarial review."
+      ],
+      "notes": "The local openheart-analysis SKILL.md, workflow, templates, schema, exporter and tests are separately authored outside this read-only destination. The importer preserves original source, selected example output shapes, author credit and the exact MIT notice. Review and update this immutable pin manually; it does not follow the upstream branch.",
+      "pinned_commit": "0bf962fc06e975e9ea7610242b8997b1391fec05",
+      "pinned_at": "2026-10-25"
+    },
+    {
       "id": "pstack",
       "name": "pstack",
       "repo": "https://github.com/backnotprop/pstack",
@@ -12,8 +73,8 @@
       "license": "MIT",
       "license_path": "LICENSE",
       "ref": "main",
-      "pinned_commit": "124f622bcaeac490e7e9dac6af83f3ef9611d554",
-      "pinned_at": "2026-10-05",
+      "pinned_commit": "f9979ee91521d0aaeadf7354f0b15c08f8a231fe",
+      "pinned_at": "2026-12-08",
       "dest": "skills/pstack",
       "paths": [
         {
@@ -27,13 +88,19 @@
             "tdd",
             "teach",
             "reflect",
-            "bro"
+            "bro",
+            "poteto-help",
+            "ketchup",
+            "ketchup-video"
           ],
           "exclude_reasons": {
             "tdd": "Frontmatter name collides with the local skills/engineering/tdd. The local skill is the canonical one for this repository.",
             "teach": "Frontmatter name collides with the local skills/productivity/teach.",
             "reflect": "Frontmatter name collides with the local skills/productivity/reflect/skills/reflect.",
-            "bro": "Requires the external backnotprop/bro repository at runtime. Out of scope for an offline-first skills library; add it as its own manifest source if that dependency is ever accepted."
+            "bro": "Requires the external backnotprop/bro repository at runtime. Out of scope for an offline-first skills library; add it as its own manifest source if that dependency is ever accepted.",
+            "poteto-help": "Navigation skill whose links point at upstream's docs/guide and at the four skills this source already excludes, so the vendored copy would ship with dangling links. The vendored tree sits one directory deeper than upstream, so mapping docs/guide would not make those links resolve. Add it back once the targets are mapped or exempted.",
+            "ketchup": "Links to the excluded bro skill, which needs the external backnotprop/bro repository at runtime. Same reason bro itself is excluded.",
+            "ketchup-video": "Variant of the excluded ketchup skill: its whole procedure is to follow ketchup and render the result as a video. It cannot run without ketchup, which needs the external backnotprop/bro repository."
           }
         }
       ],
@@ -56,12 +123,12 @@
       "license": "MIT",
       "license_path": "LICENSE",
       "ref": "main",
-      "pinned_commit": "74fe9165e1eb5c7f6052bf665a54c5cfb81e0960",
-      "pinned_at": "2026-10-05",
+      "pinned_commit": "51e827c5850ae61c6129c4c2888f242ffcf84535",
+      "pinned_at": "2026-12-04",
       "dest": "skills/job-hunt",
       "paths": [
         {
-          "from": "skills",
+          "from": "plugins/job-hunt-skills/skills",
           "to": "skills",
           "kind": "skill-collection",
           "include": [
@@ -71,48 +138,26 @@
           "exclude_reasons": {}
         },
         {
-          "from": "guides",
+          "from": "plugins/job-hunt-skills/guides",
           "to": "guides",
           "kind": "support",
           "exclude_reasons": {}
         },
         {
-          "from": "templates",
+          "from": "plugins/job-hunt-skills/templates",
           "to": "templates",
           "kind": "support",
-          "exclude_reasons": {}
-        },
-        {
-          "from": "scripts",
-          "to": "scripts",
-          "kind": "support",
-          "file_include": [
-            "scaffold-state.mjs",
-            "profile-strength.mjs"
-          ],
-          "exclude": [],
           "exclude_reasons": {}
         }
       ],
       "mandatory": [],
       "limitations": [
         "DOCX and PDF export is not vendored. `scripts/export-documents.mjs` needs a checked-in 1.9 MB Node dependency bundle plus a pinned Typst binary, and this repository has no Node CI to keep either honest. Everything the skills do in Markdown works without it. For ATS-safe DOCX and PDF output, clone the upstream repository and run it there.",
-        "`scripts/scaffold-state.mjs` and `scripts/profile-strength.mjs` ARE vendored. Both import only `node:fs`, `node:path` and `node:url`, so they run on any Node 18+ with nothing installed. They are vendored because `get-started` calls the scaffolder its \"Preferred\" path and `_shared/state-layer.md` says the skills run it; omitting them guaranteed a file-not-found for anyone following the primary instruction.",
         "The skills expect a `my-documents/` state layer in the user's own working directory, described in `skills/_shared/state-layer.md`. That is the user's data and is deliberately not vendored. Run the `get-started` skill to create it.",
         "`skills/_shared/` holds a shared instruction contract rather than a skill, so it carries no SKILL.md and is exempt from the per-skill provenance rule. It is imported and provenance-stamped as a shared support directory.",
         "Upstream's own contributor checks (`check-internal-links.py`, `test_skill_contracts.py`, the export tests) are not vendored. Link integrity of the vendored subset is instead enforced here by `scripts/check_links.py` in CI."
       ],
-      "notes": "The upstream skills carry 47 links to ../_shared/state-layer.md and further links to ../../guides/ and templates/. Copying only skills/ would leave every one of those links pointing at nothing, so guides/, templates/ and the two dependency-free helper scripts are mapped alongside at the same relative distance and the links resolve unchanged. This is why a manifest source declares a list of paths rather than one subdirectory.",
-      "additional_licenses": [
-        {
-          "path": "templates/fonts/*.ttf",
-          "license": "OFL-1.1",
-          "copyright": "Copyright 2022 The Gelasio Project Authors (https://github.com/SorkinType/Gelasio)",
-          "license_file": "LICENSE.fonts-OFL-1.1.txt",
-          "upstream_license_file": "templates/fonts/OFL.txt",
-          "note": "Four Gelasio TrueType fonts under the SIL Open Font License 1.1. The import's primary MIT licence does not cover them."
-        }
-      ]
+      "notes": "The skills carry 14 Markdown links into ../../guides/, and each bundled state-layer contract reads the resume and cover-letter templates from ../../templates/ by path. Copying only skills/ would leave those targets missing, so guides/ and templates/ are mapped alongside at the same relative distance and the links resolve unchanged. This is why a manifest source declares a list of paths rather than one subdirectory. Since upstream's v0.3 restructure, the skill and guide trees live under plugins/job-hunt-skills/; the manifest maps that prefix, not the old repository-root directories. The optional tools companion is not vendored: state-layer section 14 hands its steps to companion skills by name, and the written procedures are complete without them."
     },
     {
       "id": "i-have-adhd",
@@ -123,8 +168,8 @@
       "license": "MIT",
       "license_path": "LICENSE",
       "ref": "main",
-      "pinned_commit": "839872f9d1cd634fed642b4589ce7226199cc15f",
-      "pinned_at": "2026-10-05",
+      "pinned_commit": "cac5dd3efd9edbc241056c5059e0d7cf6da89311",
+      "pinned_at": "2026-12-08",
       "dest": "skills/i-have-adhd",
       "paths": [
         {
@@ -143,6 +188,1474 @@
         "Only the skill is vendored. Upstream also ships tool-specific integrations this library does not use: Claude, Codex, Cursor and Gemini plugin manifests, an OpenCode command and JS plugin, TypeScript extensions under extensions/, and an eval harness under evals/. None are needed to load the skill, and several would require a Node or TypeScript toolchain this repository does not run.",
         "Upstream keeps the skill under .cursor/skills/, so it vendors to skills/i-have-adhd/i-have-adhd/. The inner directory name is the skill's frontmatter name, which SK004 requires them to match."
       ]
+    },
+    {
+      "id": "addyosmani-sdd-reference",
+      "name": "Addy Osmani SDD reference",
+      "repo": "https://github.com/addyosmani/agent-skills",
+      "homepage": "https://github.com/addyosmani/agent-skills/tree/main/skills/spec-driven-development",
+      "author": "Addy Osmani",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "main",
+      "pinned_commit": "a06bc63b3f8b829c14b0bbf53d99fefc39d58092",
+      "pinned_at": "2026-10-03",
+      "dest": "docs/reference-sources/addyosmani-sdd",
+      "paths": [
+        {
+          "from": "skills/spec-driven-development",
+          "to": "source",
+          "kind": "support",
+          "exclude": [],
+          "exclude_reasons": {}
+        }
+      ],
+      "mandatory": [],
+      "limitations": [
+        "This is an immutable research reference, not a second routable skill. The integrated spec-driven-development is authored under skills/engineering and documents its adaptations.",
+        "Only the complete SDD directory is imported. Adjacent skills named in the upstream prose are not bundled or claimed as available here.",
+        "The snapshot records the imported commit. Scheduled updates may propose newer reference content; the integrated skill does not change automatically and requires a new integration review."
+      ]
+    },
+    {
+      "id": "mattpocock-ask-matt",
+      "name": "Matt Pocock ask-matt",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/ask-matt",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/ask-matt",
+      "paths": [
+        {
+          "from": "skills/engineering/ask-matt",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "ask-matt"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "6fe30feb26d01047deda935e9473ce5998ff15666442f373f14826e32d30a25e",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/ask-matt"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-diagnosing-bugs",
+      "name": "Matt Pocock diagnosing-bugs",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/diagnosing-bugs",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/diagnosing-bugs",
+      "paths": [
+        {
+          "from": "skills/engineering/diagnosing-bugs",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "diagnosing-bugs"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "767bee0b9227029a7dd6cf79e3f20b1ed55657dc600666c62524cd164e4be54b",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/diagnosing-bugs"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-grill-with-docs",
+      "name": "Matt Pocock grill-with-docs",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/grill-with-docs",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/grill-with-docs",
+      "paths": [
+        {
+          "from": "skills/engineering/grill-with-docs",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "grill-with-docs"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "5b9ed5de0a72bdfba75fea3f69c705b50458e9b0dc1f91dc01ac84b25ee915ce",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/grill-with-docs"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-triage",
+      "name": "Matt Pocock triage",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/triage",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/triage",
+      "paths": [
+        {
+          "from": "skills/engineering/triage",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "triage"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "aeca01086da8a8832d62c4f64f1b7c096b1ffd2e184066fac9aa2ef4903ee24d",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/triage"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-improve-codebase-architecture",
+      "name": "Matt Pocock improve-codebase-architecture",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/improve-codebase-architecture",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/improve-codebase-architecture",
+      "paths": [
+        {
+          "from": "skills/engineering/improve-codebase-architecture",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "improve-codebase-architecture"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "59ec46c9aaa506646c4b2094b0428168b17201b131eeb05e0bbcc73ae705942e",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/improve-codebase-architecture"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-setup-matt-pocock-skills",
+      "name": "Matt Pocock setup-matt-pocock-skills",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/setup-matt-pocock-skills",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/setup-matt-pocock-skills",
+      "paths": [
+        {
+          "from": "skills/engineering/setup-matt-pocock-skills",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "setup-matt-pocock-skills"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "7cd90cd86692dea27a4a8be23a9b7f5d14d8bb4803183b45e23a62c6f32f9b89",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/setup-matt-pocock-skills"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-tdd",
+      "name": "Matt Pocock tdd",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/tdd",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/tdd",
+      "paths": [
+        {
+          "from": "skills/engineering/tdd",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "tdd"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "f21c7eb0d221fb2e666725a30de2507936df6912e002a33d44cb42a52f7d4829",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/tdd"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-to-spec",
+      "name": "Matt Pocock to-spec",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/to-spec",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/to-spec",
+      "paths": [
+        {
+          "from": "skills/engineering/to-spec",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "to-spec"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "f67e6864585ab95e816e24c4ecdb362d68c90e887f3a44336381575cc786b705",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/to-spec"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-to-tickets",
+      "name": "Matt Pocock to-tickets",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/to-tickets",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/to-tickets",
+      "paths": [
+        {
+          "from": "skills/engineering/to-tickets",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "to-tickets"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "84db8b4a16fc33cc9744e95ab073affdfd8130128b56747e8c9aba2092faf9c3",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/to-tickets"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-wayfinder",
+      "name": "Matt Pocock wayfinder",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/wayfinder",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/wayfinder",
+      "paths": [
+        {
+          "from": "skills/engineering/wayfinder",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "wayfinder"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "f3ff3f2b79f515d580d2b7c2654c6796c792d9e8a54ee66432fdcee752c80d5f",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/wayfinder"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-implement",
+      "name": "Matt Pocock implement",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/implement",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/implement",
+      "paths": [
+        {
+          "from": "skills/engineering/implement",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "implement"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "1efc6721426b939286d278c0b81af67e73ee62cbbb0cadbaba831e2c5631c932",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/implement"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-implement-spec",
+      "name": "Matt Pocock implement-spec",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/implement-spec",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/implement-spec",
+      "paths": [
+        {
+          "from": "skills/engineering/implement-spec",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "implement-spec"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-prototype",
+      "name": "Matt Pocock prototype",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/prototype",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/prototype",
+      "paths": [
+        {
+          "from": "skills/engineering/prototype",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "prototype"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "b5317700262e0a3a82ff12640edeb94680c2f90f1b482eb82b531a74c71ddefd",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/prototype"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-research",
+      "name": "Matt Pocock research",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/research",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/research",
+      "paths": [
+        {
+          "from": "skills/engineering/research",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "research"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "7681e229bf239bbcaad1004fe74e0919bf9b21d7a9f89751745ff3095e37d124",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/research"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-domain-modeling",
+      "name": "Matt Pocock domain-modeling",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/domain-modeling",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/domain-modeling",
+      "paths": [
+        {
+          "from": "skills/engineering/domain-modeling",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "domain-modeling"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "650f145f87880fc2f4b200b3c1943d968de6742264d7640b973d80a41863b49a",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/domain-modeling"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-codebase-design",
+      "name": "Matt Pocock codebase-design",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/codebase-design",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/codebase-design",
+      "paths": [
+        {
+          "from": "skills/engineering/codebase-design",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "codebase-design"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "5ee7415e94152c8bd84659563490b55f128fc14ac35e0d610e0c544f8812af9f",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/codebase-design"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-code-review",
+      "name": "Matt Pocock code-review",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/code-review",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/code-review",
+      "paths": [
+        {
+          "from": "skills/engineering/code-review",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "code-review"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "81d0ec1c0684cf20ec61ce9115af8f6853d00ed383df771d9a8c7e566aa2726c",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/code-review"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-pr",
+      "name": "Matt Pocock pr",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/pr",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/pr",
+      "paths": [
+        {
+          "from": "skills/engineering/pr",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "pr"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-retro",
+      "name": "Matt Pocock retro",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/retro",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/retro",
+      "paths": [
+        {
+          "from": "skills/engineering/retro",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "retro"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-wizard",
+      "name": "Matt Pocock wizard",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/wizard",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/engineering/wizard",
+      "paths": [
+        {
+          "from": "skills/engineering/wizard",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "wizard"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "49b18a86e276e3af8431ba7e996b060ac3ee8b63aa5715edd395889d762da6c6",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/engineering/wizard"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-grill-me",
+      "name": "Matt Pocock grill-me",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/productivity/grill-me",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/productivity/grill-me",
+      "paths": [
+        {
+          "from": "skills/productivity/grill-me",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "grill-me"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "3f0817eaacfbed11830aba05c43f6d1d4f2124ac1148a321ddc7176e1eb3623e",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/productivity/grill-me"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-grilling",
+      "name": "Matt Pocock grilling",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/productivity/grilling",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/productivity/grilling",
+      "paths": [
+        {
+          "from": "skills/productivity/grilling",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "grilling"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "c62317fe8e88566ab3c22914df75ab3dfb44129ec9dd05eb98b0ad58eeccd894",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/productivity/grilling"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-handoff",
+      "name": "Matt Pocock handoff",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/productivity/handoff",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/productivity/handoff",
+      "paths": [
+        {
+          "from": "skills/productivity/handoff",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "handoff"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "1906efbbc639307258c50cf451b7137a032857840dff02e515cd5e613a34628e",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/productivity/handoff"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-teach",
+      "name": "Matt Pocock teach",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/productivity/teach",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/productivity/teach",
+      "paths": [
+        {
+          "from": "skills/productivity/teach",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "teach"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "f1b9756e28cfcff9d71256b02f5fb449c675acf904c57811f2bdca3841558617",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/productivity/teach"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-to-questionnaire",
+      "name": "Matt Pocock to-questionnaire",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/productivity/to-questionnaire",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/productivity/to-questionnaire",
+      "paths": [
+        {
+          "from": "skills/productivity/to-questionnaire",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "to-questionnaire"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "4e508728476e987cc6dfd327689ecd598dd7f5ed2d205eb37a3f0622925074a4",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/productivity/to-questionnaire"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-wait-what",
+      "name": "Matt Pocock wait-what",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/productivity/wait-what",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/productivity/wait-what",
+      "paths": [
+        {
+          "from": "skills/productivity/wait-what",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "wait-what"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "1afda4194c76e346b9a97e5a1da6cfd5120d5eed0bf669aac58e16da19b96de2",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/productivity/wait-what"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-writing-for-agents",
+      "name": "Matt Pocock writing-for-agents",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/productivity/writing-for-agents",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "skills/productivity/writing-for-agents",
+      "paths": [
+        {
+          "from": "skills/productivity/writing-for-agents",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [
+        "writing-for-agents"
+      ],
+      "mandatory_reason": "One complete canonical skill and all sibling resources are required.",
+      "limitations": [
+        "Invocation policy and provider bindings are checked separately by scripts/check_skill_dependencies.py. Markdown is not runtime permission enforcement.",
+        "Future releases require an explicit ref and expected_commit update; this source does not follow main."
+      ],
+      "adoption": {
+        "expected_tree_sha256": "10f2ecb5b6be9e33660198e5bd51769c459ca73513ef1ed7f1cc5eebf40e9cd7",
+        "archive_path": "docs/migrations/matt-v1.3.1/legacy/skills/productivity/writing-for-agents"
+      },
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "mattpocock-invocation-reference",
+      "name": "Matt Pocock invocation policy reference",
+      "repo": "https://github.com/mattpocock/skills",
+      "homepage": "https://github.com/mattpocock/skills/tree/24fe0ef7737efae15c87225755e9f6f5965e4888/.agents",
+      "author": "Matt Pocock (@mattpocock)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "v1.3.1",
+      "pinned_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "expected_commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+      "dest": "docs/reference-sources/mattpocock-invocation",
+      "paths": [
+        {
+          "from": ".agents",
+          "to": "source",
+          "kind": "support",
+          "file_include": [
+            "invocation.md",
+            "install-block.md",
+            "writing-docs.md",
+            "adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md",
+            "adr/0002-ship-as-a-claude-code-plugin.md"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        }
+      ],
+      "mandatory": [],
+      "limitations": [
+        "Read-only reference evidence. The repository's own .agents/invocation.md and AGENTS.md govern local execution. Root steering files and plugin configuration are not imported."
+      ],
+      "pinned_at": "2026-10-05"
+    },
+    {
+      "id": "humanlayer-pr-credit-license",
+      "name": "HumanLayer show-me credit license",
+      "repo": "https://github.com/humanlayer/skills",
+      "homepage": "https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/LICENSE",
+      "author": "HumanLayer and contributors; show-me credited to Dex Horthy",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "main",
+      "pinned_commit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "expected_commit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "dest": "docs/reference-sources/humanlayer-pr-credit",
+      "paths": [
+        {
+          "from": "",
+          "to": "source",
+          "kind": "support",
+          "file_include": [
+            "LICENSE"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        }
+      ],
+      "mandatory": [],
+      "limitations": [
+        "License-only reference accompanying Matt pr/CREDITS.md. No show-me skill is installed or treated as a runtime dependency.",
+        "Expected-commit guard deliberately rejects a moved main until the pin is reviewed. This notice does not independently establish the ancestry of Matt's copied text."
+      ],
+      "pinned_at": "2026-12-04"
+    },
+    {
+      "id": "financeskills",
+      "name": "financeskills",
+      "repo": "https://github.com/GAJETOso/financeskills",
+      "homepage": "https://github.com/GAJETOso/financeskills",
+      "author": "Ayotunde Oso (@GAJETOso), KOMVIA",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "main",
+      "pinned_commit": "b0c6239e339c1865c54bd2bb4cd4c1974120f1b8",
+      "dest": "skills/financeskills",
+      "paths": [
+        {
+          "from": "skills",
+          "to": "",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        }
+      ],
+      "mandatory": [],
+      "limitations": [
+        "Only the upstream skills/ tree is imported. No Markdown link from a skill leaves skills/, so commands/, tools/, standards/, foundations/, workflows/, compliance/ and projects/ are not vendored. The 52 slash commands under commands/ are wrappers that call a skill by path and are not vendored; the MCP server and helper tooling under tools/ are plugin runtime, not skill content.",
+        "Four prose references point at unvendored trees: standards/foundational/practice-standard-earned-value-management, standards/auditing-assurance, projects/context.md and projects/completed-projects/2019/holdings-of-cryptocurrencies/. An agent following them literally finds nothing here.",
+        "projects/context.md is a user workspace file, the same way job-hunt reads my-documents/. It is not vendored content.",
+        "The upstream validator (validate_skills.py, validate-skills.sh) is not vendored. scripts/lint_skills.py is the only validator this repository runs.",
+        "The upstream LICENSE names KOMVIA as the copyright holder while the README credits Ayotunde Oso (@GAJETOso). Both are recorded rather than choosing one."
+      ],
+      "pinned_at": "2026-10-24"
+    },
+    {
+      "id": "gtm-skills",
+      "name": "gtm-skills",
+      "repo": "https://github.com/LeadMagic/gtm-skills",
+      "homepage": "https://github.com/LeadMagic/gtm-skills",
+      "author": "LeadMagic LLC",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "main",
+      "pinned_commit": "2b7ec0f9e7044f46e4c77b536f486303fd863e28",
+      "dest": "skills/gtm-skills",
+      "paths": [
+        {
+          "from": "skills/abm",
+          "to": "abm",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/analytics",
+          "to": "analytics",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [
+            "campaign-analytics"
+          ],
+          "exclude_reasons": {
+            "campaign-analytics": "Frontmatter name collides with the local skills/marketing-skill/skills/campaign-analytics. The local skill is canonical for this repository."
+          }
+        },
+        {
+          "from": "skills/automation",
+          "to": "automation",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/content-seo",
+          "to": "content-seo",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/creative",
+          "to": "creative",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [
+            "copywriting"
+          ],
+          "exclude_reasons": {
+            "copywriting": "Frontmatter name collides with the local skills/marketing-skill/skills/copywriting. The local skill is canonical for this repository."
+          }
+        },
+        {
+          "from": "skills/customer-success",
+          "to": "customer-success",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/demand-gen",
+          "to": "demand-gen",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/design",
+          "to": "design",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/events",
+          "to": "events",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/foundation",
+          "to": "foundation",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [
+            "competitive-intel",
+            "pricing-strategy"
+          ],
+          "exclude_reasons": {
+            "competitive-intel": "Frontmatter name collides with the local skills/c-level-advisor/skills/competitive-intel. The local skill is canonical for this repository.",
+            "pricing-strategy": "Frontmatter name collides with the local skills/marketing-skill/skills/pricing-strategy. The local skill is canonical for this repository."
+          }
+        },
+        {
+          "from": "skills/founder-led",
+          "to": "founder-led",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [
+            "soc2-compliance"
+          ],
+          "exclude_reasons": {
+            "soc2-compliance": "Frontmatter name collides with the local skills/ra-qm-team/skills/soc2-compliance. The local skill is canonical for this repository."
+          }
+        },
+        {
+          "from": "skills/growth",
+          "to": "growth",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [
+            "churn-prevention"
+          ],
+          "exclude_reasons": {
+            "churn-prevention": "Frontmatter name collides with the local skills/marketing-skill/skills/churn-prevention. The local skill is canonical for this repository."
+          }
+        },
+        {
+          "from": "skills/gtm-ops",
+          "to": "gtm-ops",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/inbound",
+          "to": "inbound",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/leadmagic",
+          "to": "leadmagic",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/lifecycle",
+          "to": "lifecycle",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/management-leadership",
+          "to": "management-leadership",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/outbound",
+          "to": "outbound",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [
+            "inbox-setup"
+          ],
+          "exclude_reasons": {
+            "inbox-setup": "Frontmatter name collides with the local skills/productivity/email/skills/inbox-setup. The local skill is canonical for this repository."
+          }
+        },
+        {
+          "from": "skills/partnerships",
+          "to": "partnerships",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/product-led-growth",
+          "to": "product-led-growth",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/product-marketing",
+          "to": "product-marketing",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/prospecting",
+          "to": "prospecting",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/sales-plays",
+          "to": "sales-plays",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        },
+        {
+          "from": "skills/sales-revops",
+          "to": "sales-revops",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [
+            "deal-desk"
+          ],
+          "exclude_reasons": {
+            "deal-desk": "Frontmatter name collides with the local skills/commercial/skills/deal-desk. The local skill is canonical for this repository."
+          }
+        },
+        {
+          "from": "skills/tools",
+          "to": "tools",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        }
+      ],
+      "mandatory": [],
+      "limitations": [
+        "automation/skills-lock/SKILL.md invokes the upstream root scripts (generate-skills-lock.py, validate-skills.js) and foundation/using-gtm-skills/SKILL.md invokes install.sh from the repository root. Neither the scripts nor install.sh is vendored, so those commands cannot run in this layout.",
+        "23 Markdown files reference other skills by repository path, such as skills/foundation/using-gtm-skills/SKILL.md. After vendoring the same skill sits at skills/gtm-skills/foundation/using-gtm-skills/SKILL.md, so those paths do not resolve. They appear in reading lists, not as executable steps, and the skills they name are present.",
+        "using-gtm-skills documents skills.lock and taxonomy.csv at the upstream repository root. Neither is vendored, and its integrity-check instructions cannot run here.",
+        "The upstream repository tooling (scripts/, .claude-plugin/, install.sh, assets/, docs/) is not vendored. scripts/lint_skills.py remains the only validator this repository runs.",
+        "Eight skills are excluded because their frontmatter names already exist here; the local skill wins. See exclude_reasons.",
+        "Many reference files are duplicated across skills upstream. They are copied as-is rather than deduplicated, because the vendor model copies whole skill directories."
+      ],
+      "pinned_at": "2026-10-24"
+    },
+    {
+      "id": "jev-skill",
+      "name": "jev-skill",
+      "repo": "https://github.com/wuyoscar/jev-skill",
+      "homepage": "https://github.com/wuyoscar/jev-skill",
+      "author": "wuyoscar",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "main",
+      "pinned_commit": "86b19a2c9856cc908ad29b5cf02ff1c4e7323c09",
+      "dest": "skills/jev-skill",
+      "paths": [
+        {
+          "from": "skills",
+          "to": "",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        }
+      ],
+      "mandatory": [],
+      "limitations": [
+        "docs/, evals/, tests/ and .claude/ are not vendored. Skills reference them in prose, including docs/api, docs/experiments, docs/cookbook, evals/CALIBRATION.md, evals/THIRD_PARTY.md and tests/session.test.ts, so those paths do not resolve here.",
+        "skills/jev/scripts/jev.py is vendored as content. The pyproject.toml and the jev-decide console entry point are not, so the CLI is not installed as a command.",
+        "skills/jev-eval/agents/openai.yaml is shipped content, not an agent registration this repository honours."
+      ],
+      "pinned_at": "2026-10-24"
+    },
+    {
+      "id": "rederive",
+      "name": "rederive",
+      "repo": "https://github.com/EricJujianZou/rederive",
+      "homepage": "https://github.com/EricJujianZou/rederive",
+      "author": "Eric Zou",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "master",
+      "pinned_commit": "329f9c915944272f4f63954220f5d00a5c342270",
+      "dest": "skills/rederive",
+      "paths": [
+        {
+          "from": "skills/rederive",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [],
+      "limitations": [
+        "docs/, assets/ and .claude-plugin/ are not vendored. Static relative-link checks found no links under skills/ to them.",
+        "scripts/history.sh shells out to git and scripts/structure.py to python3. Both are standard tooling, not bundled dependencies.",
+        "The skill writes .rederive/map.md and .rederive/log.md into the target repository. That is workspace state in the user's repo, not vendored content."
+      ],
+      "pinned_at": "2026-10-25"
+    },
+    {
+      "id": "mckinsey-problem-solving",
+      "name": "McKinsey Problem Solving",
+      "repo": "https://github.com/succtorlin/mckinsey-problem-solving-skill",
+      "homepage": "https://github.com/succtorlin/mckinsey-problem-solving-skill",
+      "author": "Tony Zhang (succtorlin)",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "ref": "main",
+      "pinned_commit": "c87cac1000720bb135d87888e9d4db50bd6f0fa3",
+      "dest": "skills/mckinsey-problem-solving",
+      "paths": [
+        {
+          "from": "skills",
+          "to": "",
+          "kind": "skill-collection",
+          "include": [
+            "*"
+          ],
+          "exclude": [],
+          "exclude_reasons": {}
+        }
+      ],
+      "mandatory": [],
+      "limitations": [
+        "Only the upstream skills/ tree is vendored. README.md and SECURITY.md are not linked from the skill and are not imported; the README's Manus one-click install URL does not apply to this library.",
+        "Upstream ships no templates/ or scripts/ directories. The skill is Markdown plus three reference documents; no executable content is imported.",
+        "The root LICENSE and skills/mckinsey-problem-solving/LICENSE.txt both read only 'Copyright (c) 2026' with no named holder. The recorded author is the repository owner and commit author; the initial skill commit is authored by Manus <skill@manus.im>. This manifest records declarations, not proof that upstream had the right to license the content.",
+        "No Markdown link inside the vendored skill points outside skills/mckinsey-problem-solving, so no sibling support tree is mapped.",
+        "The upstream SKILL.md description says what the skill does and when to use it, but not what to use instead, which AGENTS.md asks of local skills. The vendored file is not edited; this limitation records the routing gap."
+      ],
+      "notes": "The upstream skill is authored for Manus; only the skill directory is imported. The vendored content is not edited in place.",
+      "pinned_at": "2026-11-02"
+    },
+    {
+      "id": "abdullah-mckinsey-research",
+      "name": "McKinsey Research (Abdullah4AI)",
+      "repo": "https://github.com/Abdullah4AI/mckinsey-research",
+      "homepage": "https://github.com/Abdullah4AI/mckinsey-research#readme",
+      "author": "Abdullah AlRashoudi (@Abdullah4AI)",
+      "license": "MIT",
+      "license_evidence_path": "README.md",
+      "ref": "140ecedf57414521bf55fc485e140d151cfb44fd",
+      "pinned_commit": "140ecedf57414521bf55fc485e140d151cfb44fd",
+      "pinned_at": "2026-11-05",
+      "dest": "docs/reference-sources/abdullah-mckinsey-research",
+      "paths": [
+        {
+          "from": "",
+          "to": "source",
+          "kind": "support",
+          "file_include": [
+            "SKILL.md",
+            "README.md",
+            "references/*",
+            "templates/*"
+          ],
+          "exclude": [
+            "data"
+          ],
+          "exclude_reasons": {
+            "data": "Runtime state written by the skill (reports.jsonl, feedback.json), not instructions. Vendoring it would publish the author's state layer and create false drift on every run."
+          }
+        }
+      ],
+      "mandatory": [],
+      "limitations": [
+        "Upstream's SKILL.md description is 1,619 characters, above SK006's 1,024 limit, so the upstream skill is a read-only reference. The routable skill is authored here.",
+        "As of the pinned commit, upstream ships no standalone LICENSE file. README.md declares MIT; copyright is not stated. The declaration is preserved verbatim in LICENSE.upstream as evidence, not as a standalone licence. The manifest check records the declaration; it does not verify the right to license.",
+        "data/ is runtime state and is deliberately not vendored. file_include is the enforcing filter; the exclude entry is a literal name used by the validate_manifest check.",
+        "The prompt set is research guidance, not verified market data. Outputs still need citation checks."
+      ],
+      "notes": "Mapped as a read-only support tree under docs/reference-sources, mirroring the Addy Osmani SDD reference. The relative layout inside source/ is preserved so the upstream SKILL.md links keep resolving. file_include, not exclude, is what actually keeps data/ out. Support exclude entries are literal names, not globs."
+    },
+    {
+      "id": "skill-creator",
+      "name": "Skill Creator",
+      "repo": "https://github.com/anthropics/claude-plugins-official",
+      "homepage": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator",
+      "author": "Anthropic",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "ref": "main",
+      "pinned_commit": "0412be76f50ab4f4f8abff3753efa9269fbbca5b",
+      "dest": "skills/engineering/skill-creator",
+      "paths": [
+        {
+          "from": "plugins/skill-creator/skills/skill-creator",
+          "to": "",
+          "kind": "skill"
+        }
+      ],
+      "mandatory": [],
+      "limitations": [
+        "The upstream skill is designed for Claude Code and Claude.ai. Its evaluation scripts call the `claude` CLI, and its viewer expects a local browser; this library does not install that toolchain. The skill can be read and followed manually, but the eval loop is not runnable here without it.",
+        "The whole skill directory is vendored, including `scripts/`, `agents/`, `references/`, `assets/` and `eval-viewer/`. The scripts are content, not a runtime this repository installs.",
+        "The upstream directory carries its own Apache-2.0 `LICENSE.txt` in addition to the repository root `LICENSE`. Both are preserved.",
+        "The skill's `present_files` packaging step applies only to a host that provides that tool. Other hosts should skip it."
+      ],
+      "notes": "Vendored from the official Anthropic plugin repository. The mapping copies the single skill directory to a first-party engineering path so its internal `scripts/`, `references/`, `agents/` and `eval-viewer/` links keep resolving.",
+      "pinned_at": "2026-11-08"
     }
   ]
 }

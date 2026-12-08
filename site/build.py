@@ -57,6 +57,10 @@ MARKERS = {
         "<!-- BEGIN GENERATED: credits (build.py) -- do not edit by hand -->",
         "<!-- END GENERATED: credits -->",
     ),
+    "attribution": (
+        "<!-- BEGIN GENERATED: attribution (build.py) -- do not edit by hand -->",
+        "<!-- END GENERATED: attribution -->",
+    ),
 }
 
 # Human labels for directory names. A category with no entry falls back to its
@@ -79,12 +83,17 @@ LABELS = {
     "commercial": "Commercial",
     "research": "Research",
     "business-operations": "Business operations",
+    "mckinsey-problem-solving": "Structured problem solving",
     "business-growth": "Business growth",
     "markdown-html": "Markdown and HTML",
     "research-ops": "Research ops",
     "shuohao": "Short-drama production",
     "finance": "Finance",
+    "financeskills": "Finance practice",
+    "gtm-skills": "GTM playbooks",
     "loop-library": "Agent loops",
+    "jev-skill": "Jev agent workflows",
+    "rederive": "Codebase re-derivation",
     "start-github-repo": "Repo scaffolding",
     "marketing": "Landing pages",
 }
@@ -103,20 +112,51 @@ def load_sources() -> list:
     return json.loads(SOURCES.read_text(encoding="utf-8"))["sources"]
 
 
+# A YAML block scalar indicator: `|`, `>` and their chomping/indent variants.
+_BLOCK_SCALAR = re.compile(r"^[|>][+-]?\d*$")
+
+
 def frontmatter(path: Path) -> "tuple[str, str]":
+    """Read `name` and `description` from a SKILL.md frontmatter block.
+
+    Block scalars (`description: |` plus indented prose) are ordinary YAML and
+    were rendering as the literal string "|" on 44 cards. Nothing compared a
+    description against the file it came from, so it shipped.
+    """
     text = path.read_text(encoding="utf-8", errors="replace")
     match = re.match(r"\A---[ \t]*\r?\n(.*?)\r?\n---", text, re.S)
     name = desc = None
     if match:
-        block = match.group(1)
-        for key in ("name", "description"):
-            m = re.search(rf"^{key}:[ \t]*(.*)$", block, re.M)
-            if m:
-                value = m.group(1).strip().strip("\"'")
-                if key == "name":
-                    name = value
-                else:
-                    desc = value
+        lines = match.group(1).split("\n")
+        i = 0
+        while i < len(lines):
+            m = re.match(r"^(name|description):[ \t]*(.*)$", lines[i])
+            if not m:
+                i += 1
+                continue
+            key, raw = m.group(1), m.group(2).strip()
+            if _BLOCK_SCALAR.match(raw.strip("\"'")):
+                body = []
+                j = i + 1
+                while j < len(lines):
+                    nxt = lines[j]
+                    if nxt.strip() and not nxt[:1].isspace():
+                        break
+                    body.append(nxt)
+                    j += 1
+                indents = [len(b) - len(b.lstrip()) for b in body if b.strip()]
+                cut = min(indents) if indents else 0
+                dedented = [b[cut:] if b.strip() else "" for b in body]
+                joined = (" " if raw.startswith(">") else "\n").join(dedented)
+                value = joined.strip()
+                i = j
+            else:
+                value = raw.strip().strip("\"'")
+                i += 1
+            if key == "name":
+                name = value
+            else:
+                desc = value
     return (name or path.parent.name), re.sub(r"\s+", " ", desc or "").strip()
 
 
@@ -597,7 +637,9 @@ def render_network(net: dict, graph: dict, comm: dict, rows: list, sols: list) -
         members = net["members"][cid]
         xs = [pos[m][0] for m in members]
         ys = [pos[m][1] for m in members]
-        cx = round(sum(xs) / len(xs), 1)
+        # fsum for the same reason as the rings above: the centroid must not
+        # depend on the Python version that built the page.
+        cx = round(math.fsum(xs) / len(xs), 1)
         top = round(min(ys) - 9.0, 1)
         label = labels_by_cid[cid]
         spot = community_spots.get(cid)
@@ -631,8 +673,10 @@ def render_network(net: dict, graph: dict, comm: dict, rows: list, sols: list) -
                 "label": network.label_community(members, by_key, graph),
                 "size": len(members),
                 "hub": by_key[hub]["n"],
-                "x": round(sum(pos[key][0] for key in members) / len(members), 1),
-                "y": round(sum(pos[key][1] for key in members) / len(members), 1),
+                # fsum, as above: these centroids ship in data.js and must
+                # not depend on the Python version that built the page.
+                "x": round(math.fsum(pos[key][0] for key in members) / len(members), 1),
+                "y": round(math.fsum(pos[key][1] for key in members) / len(members), 1),
             }
         )
 
@@ -762,7 +806,7 @@ def render_workspace(community_meta, order, counts, sols, graph_svg, graph_label
       </main>
       <footer id="statusbar" class="statusbar" aria-label="Graph status">
         <div class="status-fields" role="status" aria-live="polite" aria-atomic="true">
-          <span id="status-context"></span><span id="status-counts"></span>
+          <span id="status-version" title="Deployed commit">local</span><span id="status-context"></span><span id="status-counts"></span>
           <span id="status-selected"></span><span id="status-zoom"></span>
           <span id="status-evidence"></span>
         </div><a href="#workspace-help" data-open="workspace-help">Help</a>
@@ -790,6 +834,66 @@ def render_workspace(community_meta, order, counts, sols, graph_svg, graph_label
         <a href="#top">Return to workspace</a>
       </div>
     </details>"""
+
+
+def render_attribution() -> str:
+    """Every upstream project this repository redistributes, as linked HTML.
+
+    Built from the two inventories rather than typed into the page: a hand-written
+    list is how "and more" happens, and the two files are already the record that
+    CI's third-party audit enforces.
+    """
+    merged = {}
+
+    def add(repo, name, author, licence, tier, notice):
+        key = (repo or "").rstrip("/").lower() or f"id:{name or author}"
+        entry = merged.setdefault(
+            key,
+            {"repo": (repo or "").rstrip("/"), "name": name or "",
+             "authors": set(), "licences": set(), "tiers": set(), "notices": set()},
+        )
+        if not entry["name"] and name:
+            entry["name"] = name
+        if author:
+            entry["authors"].add(author)
+        if licence:
+            entry["licences"].add(licence)
+        entry["tiers"].add(tier)
+        if notice:
+            entry["notices"].add(notice)
+
+    manifest = REPO_ROOT / "skills" / "vendor.manifest.json"
+    if manifest.exists():
+        for source in json.loads(manifest.read_text(encoding="utf-8")).get("sources", []):
+            licence = source.get("license")
+            ref = str(source.get("ref", ""))
+            tier = "manual pin" if re.fullmatch(r"[0-9a-f]{40}", ref) else "refreshed"
+            if source.get("license_evidence_path"):
+                licence = f"{licence} (declared; no upstream licence file)"
+            add(source.get("repo"), source.get("id"), source.get("author"),
+                licence, tier, None)
+    inventory = REPO_ROOT / "docs" / "third-party-inventory.json"
+    if inventory.exists():
+        for source in json.loads(inventory.read_text(encoding="utf-8")).get("legacy", []):
+            add(source.get("repo"), source.get("name") or source.get("id"), source.get("author"),
+                source.get("license"), "hand-copied",
+                source.get("notice") or source.get("license_file"))
+
+    rows = []
+    for entry in merged.values():
+        label = entry["repo"].split("github.com/", 1)[-1] if entry["repo"] else entry["name"]
+        href = entry["repo"]
+        if not href and entry["notices"]:
+            href = "https://github.com/bughunt8/skills/blob/main/" + sorted(entry["notices"])[0]
+        title = f'<a href="{esc(href)}" rel="noopener">{esc(label)}</a>' if href else esc(label)
+        rows.append(
+            (label.lower(), '        <li>' + title
+             + f'<span class="attrib__meta">{esc("; ".join(sorted(entry["authors"])) or "author not recorded")}'
+             + f' · {esc(" / ".join(sorted(entry["licences"])) or "licence not recorded")}'
+             + f' · {esc(" · ".join(sorted(entry["tiers"])))}</span></li>')
+        )
+    rows.sort(key=lambda row: row[0])
+    return '<ul class="attrib">\n' + "\n".join(row[1] for row in rows) + "\n        </ul>"
 
 
 def render(rows: list) -> "tuple[dict, str]":
@@ -979,6 +1083,7 @@ def render(rows: list) -> "tuple[dict, str]":
                 # 1,868 edges written as pairs of identity keys came to 96 KB, and as
                 # pairs of integers they come to 21 KB.
                 "nodes": [k for k in node_index_order],
+                "commOf": [comm[k] for k in node_index_order],
                 "edges": [
                     [node_index[a], node_index[b], w, 0 if kind == "extracted" else 1]
                     for (a, b, w, kind, _why) in edge_rows
@@ -1013,7 +1118,8 @@ def render(rows: list) -> "tuple[dict, str]":
         + ";\n"
     )
     return (
-        {"main": "\n".join(out), "credits": "\n".join(cred)},
+        {"main": "\n".join(out), "credits": "\n".join(cred),
+         "attribution": render_attribution()},
         data,
         len(sols),
         n_stated,
@@ -1042,6 +1148,13 @@ CLAIMS = [
 AUDIT = re.compile(
     r"\b(\d+)\s+(?:AI\s+)?(?:agent\s+)?(?:skills|categories|communities)\b"
 )
+
+# intro.html is audited but has no generated region, so its headline was hand-corrected
+# every refresh. Writing it here makes the audit and the write share one source.
+INTRO_CLAIMS = [
+    (re.compile(r"\b\d+ skills\. \d+ communities\."),
+     "{t} skills. {com} communities."),
+]
 
 
 def splice(
@@ -1188,8 +1301,14 @@ def main(argv: list) -> int:
         return 1
 
     if INTRO.exists():
+        intro_current = INTRO.read_text(encoding="utf-8")
+        intro_updated = intro_current
+        for pattern, template in INTRO_CLAIMS:
+            intro_updated = pattern.sub(
+                template.format(t=len(rows), c=len(counts), com=comms), intro_updated
+            )
         intro_drift = audit_claims(
-            INTRO.read_text(encoding="utf-8"),
+            intro_updated,
             len(rows),
             len(counts),
             comms,
@@ -1211,6 +1330,8 @@ def main(argv: list) -> int:
             stale.append("index.html")
         if not DATA.exists() or DATA.read_text(encoding="utf-8") != data:
             stale.append("data.js")
+        if INTRO.exists() and intro_updated != intro_current:
+            stale.append("intro.html")
         if stale:
             print(
                 f"error: {', '.join(stale)} out of date against the sources. "
@@ -1243,6 +1364,8 @@ def main(argv: list) -> int:
 
     INDEX.write_text(updated, encoding="utf-8")
     DATA.write_text(data, encoding="utf-8")
+    if INTRO.exists() and intro_updated != intro_current:
+        INTRO.write_text(intro_updated, encoding="utf-8")
     print(f"wrote index.html and data.js: {len(rows)} skills across {len(counts)} categories")
     return 0
 

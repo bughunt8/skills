@@ -17,7 +17,6 @@
 //
 // `build.py --check` proves data.js matches the skills tree. These constants prove
 // the rendered page matches data.js and that neither shrank behind our backs.
-export const EXPECTED_TOTAL = 491;
-export const EXPECTED_CATEGORIES = 25;
-export const EXPECTED_COMMUNITIES = 77;
-export const EXPECTED_SOLUTIONS = 50;
+export const EXPECTED_TOTAL = 761;
+export const EXPECTED_CATEGORIES = 30;
+export const EXPECTED_SOLUTIONS = 61;

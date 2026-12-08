@@ -13,6 +13,7 @@
   const search = $("gsearch"), results = $("gresults");
   const ns = "http://www.w3.org/2000/svg";
   const nodes = new Map(), cards = new Map(), solutions = new Map();
+  let visibleNodes = new Set();
   const communities = new Map(data.comms.map((c) => [String(c.id), c]));
   const labels = new Map();
   const edgeElements = [...svg.querySelectorAll(".g-edge")];
@@ -27,6 +28,7 @@
   svg.querySelectorAll(".g-nlabel").forEach((el) => labels.set(el.dataset.key, el));
   svg.querySelectorAll(".g-node").forEach((el) => {
     const key = el.dataset.key, card = cards.get(key);
+    el.dataset.visible = "false";
     const description = card.querySelector("p").textContent;
     nodes.set(key, {
       key, el, card, name: el.dataset.name, description,
@@ -40,7 +42,8 @@
       repo: card.querySelector("footer a").textContent,
       licence: card.querySelector(".lic").textContent,
     });
-    // The native member buttons are the keyboard/touch interface, not microscopic dots.
+    // Dots are marks, not targets: the result buttons are the list interface, and
+    // the lead links get the graph's one composite entry (see the roving block).
     el.setAttribute("tabindex", "-1");
   });
   const adjacency = new Map(data.nodes.map((key) => [key, []]));
@@ -195,28 +198,34 @@
       included.has(edge.a) && included.has(edge.b) && allowedEdge(edge) &&
       (state.mode !== "path" || pathPairs.has([edge.a, edge.b].sort().join("|"))));
     const edgeIds = new Set(activeEdges.map((edge) => edge.index));
-    edgeElements.forEach((el) => { el.style.display = edgeIds.has(Number(el.dataset.i)) ? "" : "none"; });
+    edgeElements.forEach((el) => {
+      const display = edgeIds.has(Number(el.dataset.i)) ? "" : "none";
+      if (el.style.display !== display) el.style.display = display;
+    });
     activeEdges.forEach((edge) => {
       const a = scene.get(edge.a), b = scene.get(edge.b);
       const mx = (a.x + b.x) / 2 + (b.y - a.y) * .075;
       const my = (a.y + b.y) / 2 - (b.x - a.x) * .075;
-      edgeElements[edge.index].setAttribute("d", `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`);
+      const el = edgeElements[edge.index], path = `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`;
+      if (el.getAttribute("d") !== path) el.setAttribute("d", path);
     });
     nodes.forEach((node, key) => {
       const show = included.has(key);
-      node.el.style.display = show ? "" : "none";
-      node.el.dataset.inContext = String(show);
-      node.el.classList.toggle("is-selected", key === state.selected);
+      const display = show ? "" : "none", inContext = String(show), selected = key === state.selected;
+      if (node.el.style.display !== display) node.el.style.display = display;
+      if (node.el.dataset.inContext !== inContext) node.el.dataset.inContext = inContext;
+      if (node.el.classList.contains("is-selected") !== selected) node.el.classList.toggle("is-selected", selected);
       if (!show) return;
       const point = scene.get(key);
       [node.dot, node.hit].forEach((el) => {
-        el.setAttribute("cx", point.x);
-        el.setAttribute("cy", point.y);
+        if (el.getAttribute("cx") !== String(point.x)) el.setAttribute("cx", point.x);
+        if (el.getAttribute("cy") !== String(point.y)) el.setAttribute("cy", point.y);
       });
-      node.el.dataset.renderX = point.x;
-      node.el.dataset.renderY = point.y;
+      if (node.el.dataset.renderX !== String(point.x)) node.el.dataset.renderX = point.x;
+      if (node.el.dataset.renderY !== String(point.y)) node.el.dataset.renderY = point.y;
     });
     $("graph-empty").hidden = sceneKeys.length > 0;
+    refreshLeadRoving();
   }
 
   function fit() {
@@ -422,22 +431,31 @@
 
   const cameraTransform = (v) => `translate(${v.x} ${v.y}) scale(${v.k})`;
 
-  function applyViewport(layoutPass = 0) {
+  function applyViewport() {
     const {x, y, k} = state.viewport;
     vp.setAttribute("transform", cameraTransform(state.viewport));
     Object.assign(vp.dataset, {x: String(x), y: String(y), scale: String(k)});
-    let visible = 0;
-    nodes.forEach((node, key) => {
+    const nextVisible = new Set();
+    sceneKeys.forEach((key) => {
+      const node = nodes.get(key);
       const point = scene.get(key);
-      const onScreen = !!point && point.x * k + x >= 0 && point.x * k + x <= size.w &&
+      const onScreen = point.x * k + x >= 0 && point.x * k + x <= size.w &&
         point.y * k + y >= 0 && point.y * k + y <= size.h;
-      node.el.dataset.visible = String(onScreen);
-      if (!point) return;
-      if (onScreen) visible++;
+      if (onScreen) {
+        nextVisible.add(key);
+        if (!visibleNodes.has(key)) node.el.dataset.visible = "true";
+      }
       // Nodes are readable marks, while the companion list guarantees 44px targets.
-      node.dot.setAttribute("r", Math.max(5, Math.min(15, node.radius * k)) / k);
-      node.hit.setAttribute("r", 22 / k);
+      const dotRadius = String(Math.max(5, Math.min(15, node.radius * k)) / k);
+      const hitRadius = String(22 / k);
+      if (node.dot.getAttribute("r") !== dotRadius) node.dot.setAttribute("r", dotRadius);
+      if (node.hit.getAttribute("r") !== hitRadius) node.hit.setAttribute("r", hitRadius);
     });
+    visibleNodes.forEach((key) => {
+      if (!nextVisible.has(key)) nodes.get(key).el.dataset.visible = "false";
+    });
+    visibleNodes = nextVisible;
+    const visible = visibleNodes.size;
     drawLabels();
     placeHalo();
     root.dataset.visibleCount = String(visible);
@@ -455,17 +473,6 @@
     text("status-evidence", `${stated} stated · ${activeEdges.length - stated} inferred`);
     $("gzoom-in").disabled = k >= 30;
     $("gzoom-out").disabled = k <= .08;
-    // A long title or status can wrap during this explicit render. Settle the
-    // canvas now, not one observer frame later, so counts/callouts are truthful
-    // immediately after a click. Keep the same world point at the center.
-    const rect = $("graph-canvas").getBoundingClientRect();
-    if (layoutPass < 3 && rect.width && rect.height &&
-        (Math.abs(rect.width - size.w) > .01 || Math.abs(rect.height - size.h) > .01)) {
-      state.viewport.x += (rect.width - size.w) / 2;
-      state.viewport.y += (rect.height - size.h) / 2;
-      size = {w: rect.width, h: rect.height};
-      applyViewport(layoutPass + 1);
-    }
   }
 
   // -------------------------------------------------------------- motion layer
@@ -1430,7 +1437,98 @@
   $("gzoom-in").addEventListener("click", () => zoom(1.3));
   $("gzoom-out").addEventListener("click", () => zoom(1 / 1.3));
   $("gfit").addEventListener("click", () => cameraBeat(fit));
+
+  // ---------------------------------------------- the lead links as one entry
+  // Every lead is a real link in the build, so with scripting off each one is an
+  // ordinary Tab stop and the graph doubles as a table of contents. Scripting
+  // turns the same links into a composite widget instead: exactly one lead in
+  // the current scene stays tabbable, arrows move focus by the positions the
+  // scene actually paints rather than by document order, Home/End jump to the
+  // reading-order ends, and activation keeps flowing through the link's own
+  // click path. Every tabindex write happens here at runtime, never in the
+  // generated markup, which is what keeps the scriptless page reachable.
+  const leadLinks = [...svg.querySelectorAll(".g-node[data-leads]")];
+  let rovingLead = null;
+  const leadPoint = (el) => ({
+    x: Number(el.dataset.renderX ?? el.dataset.x),
+    y: Number(el.dataset.renderY ?? el.dataset.y),
+  });
+  const leadReadingOrder = (a, b) => {
+    const p = leadPoint(a), q = leadPoint(b);
+    return p.y - q.y || p.x - q.x || a.dataset.key.localeCompare(b.dataset.key);
+  };
+  const sceneLeads = () => leadLinks.filter((el) => el.dataset.inContext !== "false");
+
+  function setRovingLead(el) {
+    if (rovingLead === el) return;
+    if (rovingLead) rovingLead.tabIndex = -1;
+    rovingLead = el;
+    if (el) el.tabIndex = 0;
+  }
+
+  // The tab stop follows the scene. It stays on the lead the user reached while
+  // that lead is still in context, otherwise it moves to the first lead in
+  // reading order. When no lead is on screen the canvas itself becomes the
+  // entry again, so the graph never loses its one keyboard way in.
+  function refreshLeadRoving() {
+    const visible = sceneLeads();
+    const keep = rovingLead && visible.includes(rovingLead);
+    setRovingLead(keep ? rovingLead : (visible.length ? visible.sort(leadReadingOrder)[0] : null));
+    svg.tabIndex = rovingLead ? -1 : 0;
+  }
+
+  // Nearest lead in the pressed direction: distance along the arrow wins and
+  // sideways offset is penalised, so Right means the closest lead roughly to
+  // the right, not whichever node the build happened to emit first.
+  function stepLead(from, key) {
+    const unit = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[key];
+    if (!unit) return null;
+    const origin = leadPoint(from);
+    let best = null, bestScore = Infinity;
+    for (const el of sceneLeads()) {
+      if (el === from) continue;
+      const point = leadPoint(el);
+      const along = (point.x - origin.x) * unit[0] + (point.y - origin.y) * unit[1];
+      if (along <= 0) continue;
+      const across = Math.abs((point.x - origin.x) * unit[1] - (point.y - origin.y) * unit[0]);
+      const score = along + across * 2.5;
+      if (score < bestScore) { bestScore = score; best = el; }
+    }
+    return best;
+  }
+
+  // A pointer click focuses a lead too, so the roving stop follows real focus,
+  // not only the composite's own key handling.
+  svg.addEventListener("focusin", (event) => {
+    const lead = event.target.closest(".g-node[data-leads]");
+    if (lead) setRovingLead(lead);
+  });
+
   svg.addEventListener("keydown", (event) => {
+    const lead = event.target.closest(".g-node[data-leads]");
+    if (lead) {
+      // Composite keys on a lead. Enter is left native: the link's own
+      // activation fires the click the shared graph handler already turns into
+      // a selection. Space activates no link in any browser, and SVG anchors
+      // have no click() method here, so the same click is dispatched.
+      if (event.key === " ") {
+        event.preventDefault();
+        lead.dispatchEvent(new MouseEvent("click", {bubbles: true, cancelable: true}));
+        return;
+      }
+      const target = stepLead(lead, event.key);
+      if (target) {
+        event.preventDefault(); setRovingLead(target); target.focus(); return;
+      }
+      if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        const visible = sceneLeads().sort(leadReadingOrder);
+        const end = visible[event.key === "Home" ? 0 : visible.length - 1];
+        if (end && end !== lead) { setRovingLead(end); end.focus(); }
+        return;
+      }
+      return;
+    }
     const moves = {ArrowLeft: [48, 0], ArrowRight: [-48, 0], ArrowUp: [0, 48], ArrowDown: [0, -48]};
     if (moves[event.key]) {
       // A held arrow key is a direct manipulation: it tracks the key, never lags.
@@ -1518,6 +1616,14 @@
       render({beat: "first-paint"});
       root.dataset.ready = "true";
     }
+  }
+  const requestedCommunity = new URLSearchParams(location.search).get("community");
+  if (requestedCommunity !== null && communities.has(requestedCommunity)) {
+    state.filters.community = requestedCommunity;
+    state.community = requestedCommunity;
+    state.selected = "";
+    state.mode = baseMode();
+    state.listKind = state.mode;
   }
   resize();
   new ResizeObserver(resize).observe($("graph-canvas"));

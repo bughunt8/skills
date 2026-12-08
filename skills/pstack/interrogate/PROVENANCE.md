@@ -8,8 +8,8 @@ This directory is vendored, unmodified, from an upstream project. Do not edit it
 | --- | --- |
 | Upstream project | [pstack](https://github.com/backnotprop/pstack) |
 | Upstream path | `skills/interrogate` |
-| Pinned commit | [`124f622bcaea`](https://github.com/backnotprop/pstack/commit/124f622bcaeac490e7e9dac6af83f3ef9611d554) |
-| Permalink | https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/interrogate |
+| Pinned commit | [`f9979ee91521`](https://github.com/backnotprop/pstack/commit/f9979ee91521d0aaeadf7354f0b15c08f8a231fe) |
+| Permalink | https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/interrogate |
 | Original author | Lauren Tan (@backnotprop, "poteto") |
 | Upstream licence | MIT |
 | Licence copy | [`../LICENSE.upstream`](../LICENSE.upstream) |

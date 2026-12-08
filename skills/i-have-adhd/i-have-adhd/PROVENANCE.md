@@ -8,8 +8,8 @@ This directory is vendored, unmodified, from an upstream project. Do not edit it
 | --- | --- |
 | Upstream project | [i-have-adhd](https://github.com/ayghri/i-have-adhd) |
 | Upstream path | `.cursor/skills/i-have-adhd` |
-| Pinned commit | [`839872f9d1cd`](https://github.com/ayghri/i-have-adhd/commit/839872f9d1cd634fed642b4589ce7226199cc15f) |
-| Permalink | https://github.com/ayghri/i-have-adhd/tree/839872f9d1cd634fed642b4589ce7226199cc15f/.cursor/skills/i-have-adhd |
+| Pinned commit | [`cac5dd3efd9e`](https://github.com/ayghri/i-have-adhd/commit/cac5dd3efd9edbc241056c5059e0d7cf6da89311) |
+| Permalink | https://github.com/ayghri/i-have-adhd/tree/cac5dd3efd9edbc241056c5059e0d7cf6da89311/.cursor/skills/i-have-adhd |
 | Original author | Ayoub Ghriss (@ayghri) |
 | Upstream licence | MIT |
 | Licence copy | [`../LICENSE.upstream`](../LICENSE.upstream) |

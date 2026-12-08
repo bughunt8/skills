@@ -153,6 +153,8 @@ site/sitemap.xml
 site/playwright-report/
 site/test-results/
 site/blob-report/
+# Local Playwright MCP page snapshots; never shipped.
+.playwright-mcp/
 
 # Python bytecode from the skills' helper scripts
 __pycache__/
@@ -162,3 +164,6 @@ __pycache__/
 *$py.class
 .venv/
 venv/
+
+# Codegraph index (local analysis cache)
+.codegraph/

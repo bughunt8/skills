@@ -3,7 +3,7 @@
 # Attribution: pstack
 
 Everything in this directory was copied from [pstack](https://github.com/backnotprop/pstack) at commit
-[`124f622bcaeac490e7e9dac6af83f3ef9611d554`](https://github.com/backnotprop/pstack/commit/124f622bcaeac490e7e9dac6af83f3ef9611d554), pinned on 2026-09-14.
+[`f9979ee91521d0aaeadf7354f0b15c08f8a231fe`](https://github.com/backnotprop/pstack/commit/f9979ee91521d0aaeadf7354f0b15c08f8a231fe), pinned on 2026-12-08.
 
 - **Upstream project:** <https://github.com/backnotprop/pstack>
 - **Original author:** Lauren Tan (@backnotprop, "poteto")
@@ -24,56 +24,63 @@ Upstream subtrees are mapped so that the relative links inside them keep resolvi
 | --- | --- | --- |
 | `skills` | [`./`](./) | skill-collection |
 
-## Imported skills from `skills` (46)
+## Imported skills from `skills` (53)
 
 | Skill | Upstream permalink |
 | --- | --- |
-| [`architect`](./architect/) | [`skills/architect`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/architect) |
-| [`arena`](./arena/) | [`skills/arena`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/arena) |
-| [`automate-me`](./automate-me/) | [`skills/automate-me`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/automate-me) |
-| [`benchmark-checklist`](./benchmark-checklist/) | [`skills/benchmark-checklist`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/benchmark-checklist) |
-| [`blast-radius`](./blast-radius/) | [`skills/blast-radius`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/blast-radius) |
-| [`correct`](./correct/) | [`skills/correct`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/correct) |
-| [`create-verification-skill`](./create-verification-skill/) | [`skills/create-verification-skill`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/create-verification-skill) |
-| [`figure-it-out`](./figure-it-out/) | [`skills/figure-it-out`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/figure-it-out) |
-| [`how`](./how/) | [`skills/how`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/how) |
-| [`interrogate`](./interrogate/) | [`skills/interrogate`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/interrogate) |
-| [`maintain-verification-skill`](./maintain-verification-skill/) | [`skills/maintain-verification-skill`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/maintain-verification-skill) |
-| [`make-bot-ui`](./make-bot-ui/) | [`skills/make-bot-ui`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/make-bot-ui) |
-| [`no-comments`](./no-comments/) | [`skills/no-comments`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/no-comments) |
-| [`poteto-mode`](./poteto-mode/) | [`skills/poteto-mode`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/poteto-mode) |
-| [`principle-attack-the-premise`](./principle-attack-the-premise/) | [`skills/principle-attack-the-premise`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-attack-the-premise) |
-| [`principle-boundary-discipline`](./principle-boundary-discipline/) | [`skills/principle-boundary-discipline`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-boundary-discipline) |
-| [`principle-build-the-lever`](./principle-build-the-lever/) | [`skills/principle-build-the-lever`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-build-the-lever) |
-| [`principle-encode-lessons-in-structure`](./principle-encode-lessons-in-structure/) | [`skills/principle-encode-lessons-in-structure`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-encode-lessons-in-structure) |
-| [`principle-exhaust-the-design-space`](./principle-exhaust-the-design-space/) | [`skills/principle-exhaust-the-design-space`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-exhaust-the-design-space) |
-| [`principle-experience-first`](./principle-experience-first/) | [`skills/principle-experience-first`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-experience-first) |
-| [`principle-explain-the-number`](./principle-explain-the-number/) | [`skills/principle-explain-the-number`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-explain-the-number) |
-| [`principle-fix-root-causes`](./principle-fix-root-causes/) | [`skills/principle-fix-root-causes`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-fix-root-causes) |
-| [`principle-foundational-thinking`](./principle-foundational-thinking/) | [`skills/principle-foundational-thinking`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-foundational-thinking) |
-| [`principle-guard-the-context-window`](./principle-guard-the-context-window/) | [`skills/principle-guard-the-context-window`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-guard-the-context-window) |
-| [`principle-laziness-protocol`](./principle-laziness-protocol/) | [`skills/principle-laziness-protocol`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-laziness-protocol) |
-| [`principle-make-operations-idempotent`](./principle-make-operations-idempotent/) | [`skills/principle-make-operations-idempotent`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-make-operations-idempotent) |
-| [`principle-migrate-callers-then-delete-legacy-apis`](./principle-migrate-callers-then-delete-legacy-apis/) | [`skills/principle-migrate-callers-then-delete-legacy-apis`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-migrate-callers-then-delete-legacy-apis) |
-| [`principle-minimize-reader-load`](./principle-minimize-reader-load/) | [`skills/principle-minimize-reader-load`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-minimize-reader-load) |
-| [`principle-model-the-domain`](./principle-model-the-domain/) | [`skills/principle-model-the-domain`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-model-the-domain) |
-| [`principle-never-block-on-the-human`](./principle-never-block-on-the-human/) | [`skills/principle-never-block-on-the-human`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-never-block-on-the-human) |
-| [`principle-outcome-oriented-execution`](./principle-outcome-oriented-execution/) | [`skills/principle-outcome-oriented-execution`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-outcome-oriented-execution) |
-| [`principle-prove-it-works`](./principle-prove-it-works/) | [`skills/principle-prove-it-works`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-prove-it-works) |
-| [`principle-redesign-from-first-principles`](./principle-redesign-from-first-principles/) | [`skills/principle-redesign-from-first-principles`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-redesign-from-first-principles) |
-| [`principle-separate-before-serializing-shared-state`](./principle-separate-before-serializing-shared-state/) | [`skills/principle-separate-before-serializing-shared-state`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-separate-before-serializing-shared-state) |
-| [`principle-sequence-verifiable-units`](./principle-sequence-verifiable-units/) | [`skills/principle-sequence-verifiable-units`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-sequence-verifiable-units) |
-| [`principle-subtract-before-you-add`](./principle-subtract-before-you-add/) | [`skills/principle-subtract-before-you-add`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-subtract-before-you-add) |
-| [`principle-test-behavior-not-implementation`](./principle-test-behavior-not-implementation/) | [`skills/principle-test-behavior-not-implementation`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-test-behavior-not-implementation) |
-| [`principle-type-system-discipline`](./principle-type-system-discipline/) | [`skills/principle-type-system-discipline`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/principle-type-system-discipline) |
-| [`recall`](./recall/) | [`skills/recall`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/recall) |
-| [`setup-pstack`](./setup-pstack/) | [`skills/setup-pstack`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/setup-pstack) |
-| [`show-me-your-work`](./show-me-your-work/) | [`skills/show-me-your-work`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/show-me-your-work) |
-| [`swarm`](./swarm/) | [`skills/swarm`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/swarm) |
-| [`technical-writing`](./technical-writing/) | [`skills/technical-writing`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/technical-writing) |
-| [`typescript-best-practices`](./typescript-best-practices/) | [`skills/typescript-best-practices`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/typescript-best-practices) |
-| [`unslop`](./unslop/) | [`skills/unslop`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/unslop) |
-| [`why`](./why/) | [`skills/why`](https://github.com/backnotprop/pstack/tree/124f622bcaeac490e7e9dac6af83f3ef9611d554/skills/why) |
+| [`architect`](./architect/) | [`skills/architect`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/architect) |
+| [`arena`](./arena/) | [`skills/arena`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/arena) |
+| [`automate-me`](./automate-me/) | [`skills/automate-me`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/automate-me) |
+| [`benchmark-checklist`](./benchmark-checklist/) | [`skills/benchmark-checklist`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/benchmark-checklist) |
+| [`blast-radius`](./blast-radius/) | [`skills/blast-radius`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/blast-radius) |
+| [`correct`](./correct/) | [`skills/correct`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/correct) |
+| [`create-formal-verification-skill`](./create-formal-verification-skill/) | [`skills/create-formal-verification-skill`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/create-formal-verification-skill) |
+| [`create-verification-skill`](./create-verification-skill/) | [`skills/create-verification-skill`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/create-verification-skill) |
+| [`figure-it-out`](./figure-it-out/) | [`skills/figure-it-out`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/figure-it-out) |
+| [`how`](./how/) | [`skills/how`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/how) |
+| [`in-your-own-words`](./in-your-own-words/) | [`skills/in-your-own-words`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/in-your-own-words) |
+| [`interrogate`](./interrogate/) | [`skills/interrogate`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/interrogate) |
+| [`maintain-formal-verification-skill`](./maintain-formal-verification-skill/) | [`skills/maintain-formal-verification-skill`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/maintain-formal-verification-skill) |
+| [`maintain-verification-skill`](./maintain-verification-skill/) | [`skills/maintain-verification-skill`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/maintain-verification-skill) |
+| [`make-bot-ui`](./make-bot-ui/) | [`skills/make-bot-ui`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/make-bot-ui) |
+| [`no-comments`](./no-comments/) | [`skills/no-comments`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/no-comments) |
+| [`no-prose`](./no-prose/) | [`skills/no-prose`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/no-prose) |
+| [`poteto-mode`](./poteto-mode/) | [`skills/poteto-mode`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/poteto-mode) |
+| [`principle-attack-the-premise`](./principle-attack-the-premise/) | [`skills/principle-attack-the-premise`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-attack-the-premise) |
+| [`principle-boundary-discipline`](./principle-boundary-discipline/) | [`skills/principle-boundary-discipline`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-boundary-discipline) |
+| [`principle-build-the-lever`](./principle-build-the-lever/) | [`skills/principle-build-the-lever`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-build-the-lever) |
+| [`principle-encode-lessons-in-structure`](./principle-encode-lessons-in-structure/) | [`skills/principle-encode-lessons-in-structure`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-encode-lessons-in-structure) |
+| [`principle-exhaust-the-design-space`](./principle-exhaust-the-design-space/) | [`skills/principle-exhaust-the-design-space`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-exhaust-the-design-space) |
+| [`principle-experience-first`](./principle-experience-first/) | [`skills/principle-experience-first`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-experience-first) |
+| [`principle-explain-the-number`](./principle-explain-the-number/) | [`skills/principle-explain-the-number`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-explain-the-number) |
+| [`principle-fix-root-causes`](./principle-fix-root-causes/) | [`skills/principle-fix-root-causes`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-fix-root-causes) |
+| [`principle-foundational-thinking`](./principle-foundational-thinking/) | [`skills/principle-foundational-thinking`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-foundational-thinking) |
+| [`principle-guard-the-context-window`](./principle-guard-the-context-window/) | [`skills/principle-guard-the-context-window`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-guard-the-context-window) |
+| [`principle-laziness-protocol`](./principle-laziness-protocol/) | [`skills/principle-laziness-protocol`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-laziness-protocol) |
+| [`principle-make-operations-idempotent`](./principle-make-operations-idempotent/) | [`skills/principle-make-operations-idempotent`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-make-operations-idempotent) |
+| [`principle-migrate-callers-then-delete-legacy-apis`](./principle-migrate-callers-then-delete-legacy-apis/) | [`skills/principle-migrate-callers-then-delete-legacy-apis`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-migrate-callers-then-delete-legacy-apis) |
+| [`principle-minimize-reader-load`](./principle-minimize-reader-load/) | [`skills/principle-minimize-reader-load`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-minimize-reader-load) |
+| [`principle-model-the-domain`](./principle-model-the-domain/) | [`skills/principle-model-the-domain`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-model-the-domain) |
+| [`principle-never-block-on-the-human`](./principle-never-block-on-the-human/) | [`skills/principle-never-block-on-the-human`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-never-block-on-the-human) |
+| [`principle-outcome-oriented-execution`](./principle-outcome-oriented-execution/) | [`skills/principle-outcome-oriented-execution`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-outcome-oriented-execution) |
+| [`principle-prove-it-works`](./principle-prove-it-works/) | [`skills/principle-prove-it-works`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-prove-it-works) |
+| [`principle-redesign-from-first-principles`](./principle-redesign-from-first-principles/) | [`skills/principle-redesign-from-first-principles`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-redesign-from-first-principles) |
+| [`principle-separate-before-serializing-shared-state`](./principle-separate-before-serializing-shared-state/) | [`skills/principle-separate-before-serializing-shared-state`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-separate-before-serializing-shared-state) |
+| [`principle-sequence-verifiable-units`](./principle-sequence-verifiable-units/) | [`skills/principle-sequence-verifiable-units`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-sequence-verifiable-units) |
+| [`principle-subtract-before-you-add`](./principle-subtract-before-you-add/) | [`skills/principle-subtract-before-you-add`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-subtract-before-you-add) |
+| [`principle-test-behavior-not-implementation`](./principle-test-behavior-not-implementation/) | [`skills/principle-test-behavior-not-implementation`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-test-behavior-not-implementation) |
+| [`principle-type-system-discipline`](./principle-type-system-discipline/) | [`skills/principle-type-system-discipline`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-type-system-discipline) |
+| [`recall`](./recall/) | [`skills/recall`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/recall) |
+| [`reframe`](./reframe/) | [`skills/reframe`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/reframe) |
+| [`setup-pstack`](./setup-pstack/) | [`skills/setup-pstack`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/setup-pstack) |
+| [`sharpen`](./sharpen/) | [`skills/sharpen`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/sharpen) |
+| [`show-me-your-work`](./show-me-your-work/) | [`skills/show-me-your-work`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/show-me-your-work) |
+| [`statechart`](./statechart/) | [`skills/statechart`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/statechart) |
+| [`swarm`](./swarm/) | [`skills/swarm`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/swarm) |
+| [`technical-writing`](./technical-writing/) | [`skills/technical-writing`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/technical-writing) |
+| [`typescript-best-practices`](./typescript-best-practices/) | [`skills/typescript-best-practices`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/typescript-best-practices) |
+| [`unslop`](./unslop/) | [`skills/unslop`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/unslop) |
+| [`why`](./why/) | [`skills/why`](https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/why) |
 
 ## Mandatory imports
 
@@ -89,6 +96,9 @@ auditable rather than looking like an incomplete import.
 | Upstream path | Reason |
 | --- | --- |
 | `bro` | Requires the external backnotprop/bro repository at runtime. Out of scope for an offline-first skills library; add it as its own manifest source if that dependency is ever accepted. |
+| `ketchup` | Links to the excluded bro skill, which needs the external backnotprop/bro repository at runtime. Same reason bro itself is excluded. |
+| `ketchup-video` | Variant of the excluded ketchup skill: its whole procedure is to follow ketchup and render the result as a video. It cannot run without ketchup, which needs the external backnotprop/bro repository. |
+| `poteto-help` | Navigation skill whose links point at upstream's docs/guide and at the four skills this source already excludes, so the vendored copy would ship with dangling links. The vendored tree sits one directory deeper than upstream, so mapping docs/guide would not make those links resolve. Add it back once the targets are mapped or exempted. |
 | `reflect` | Frontmatter name collides with the local skills/productivity/reflect/skills/reflect. |
 | `tdd` | Frontmatter name collides with the local skills/engineering/tdd. The local skill is the canonical one for this repository. |
 | `teach` | Frontmatter name collides with the local skills/productivity/teach. |

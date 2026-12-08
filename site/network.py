@@ -48,6 +48,7 @@ import itertools
 import json
 import math
 import re
+from typing import Optional
 from pathlib import Path
 
 # Tokens that carry no information about what a skill is for. Every skill in a library
@@ -196,7 +197,7 @@ def build_graph(rows: list, sols: list) -> dict:
         )
         if len(found) < 2 and not narrow and not family:
             continue
-        weight = sum(_token_weight(n) for _t, n in found)
+        weight = math.fsum(_token_weight(n) for _t, n in found)
         words = ", ".join(f'"{t}"' for t, _n in found[:3])
         reason = f"named {prefix_of[a]}-*" if family and len(found) < 2 else (
             f"names share {words}"
@@ -204,7 +205,7 @@ def build_graph(rows: list, sols: list) -> dict:
         link(a, b, weight, "inferred", reason)
 
     degree = collections.Counter()
-    strength = collections.Counter()
+    strength = collections.defaultdict(float)
     for (a, b), w in weights.items():
         degree[a] += 1
         degree[b] += 1
@@ -227,11 +228,11 @@ def build_graph(rows: list, sols: list) -> dict:
 
 def _one_level(adj: dict, nodes: list, resolution: float) -> dict:
     comm = {n: n for n in nodes}
-    m2 = sum(sum(d.values()) for d in adj.values())
+    m2 = math.fsum(math.fsum(d.values()) for d in adj.values())
     if m2 <= 0:
         return comm
-    k = {n: sum(adj[n].values()) for n in nodes}
-    tot = collections.Counter()
+    k = {n: math.fsum(adj[n].values()) for n in nodes}
+    tot = collections.defaultdict(float)
     for n in nodes:
         tot[comm[n]] += k[n]
 
@@ -240,7 +241,7 @@ def _one_level(adj: dict, nodes: list, resolution: float) -> dict:
         for n in nodes:
             c0 = comm[n]
             tot[c0] -= k[n]
-            links = collections.Counter()
+            links = collections.defaultdict(float)
             for nb, w in sorted(adj[n].items()):
                 if nb != n:
                     links[comm[nb]] += w
@@ -324,7 +325,13 @@ def label_community(members: list, rows_by_key: dict, graph: dict) -> str:
             if len(t) >= MIN_TOKEN and t not in STOP:
                 counts[t] += 1
     if not counts:
-        return "unnamed"
+        # Every token in these names is a STOP word or too short, which is the right
+        # filter for inferring edges but the wrong one for naming a community: a
+        # one-member cluster is named by its member, and "advisor"/"wizard" are that
+        # member's actual name. Falling through to the strongest member keeps the
+        # dropdown consistent with the panel, which already shows the real name.
+        hub = max(members, key=lambda k: (graph["degree"][k], k))
+        return rows_by_key[hub]["n"]
     # Sorted by count and then by the token itself. Counter.most_common breaks ties in
     # insertion order, and the insertion order here comes from iterating a set of
     # strings, whose order depends on PYTHONHASHSEED. Community 6 was named
@@ -344,6 +351,8 @@ def label_community(members: list, rows_by_key: dict, graph: dict) -> str:
 # centres are closer than that the node drawn second covers the first one's centre and the
 # first cannot be clicked at all. Four skills were unclickable for exactly this reason.
 MIN_GAP = 15.0
+GOLDEN_ANGLE = 2.399963229728653
+GOLDEN_RATIO = 0.6180339887498949
 
 # The graph's coordinate system. build.FRAME passes this in explicitly; these defaults
 # exist only so the module is usable on its own, and they match, because the layout using
@@ -367,7 +376,7 @@ def shortest_path(graph: dict, a: str, b: str) -> list:
     for (x, y) in graph["weights"]:
         adj[x].append(y)
         adj[y].append(x)
-    seen = {a: None}
+    seen: dict[str, Optional[str]] = {a: None}
     queue = collections.deque([a])
     while queue:
         cur = queue.popleft()
@@ -528,6 +537,16 @@ def _pack_discs(radii: list, edges: list, width: float, height: float) -> list:
             points[i][0] += disp[i][0]
             points[i][1] += disp[i][1]
 
+        # Keep every disc inside the frame before separating them, not after.
+        # Clamping last undid the separation it was supposed to follow: a disc
+        # pushed against the frame edge was pulled back in, straight onto its
+        # neighbour, and the arrangement settled with the worst pair barely
+        # clear of each other. The separation has to be the last thing that
+        # happens, which is what the guarantee in the docstring says.
+        for i in range(n):
+            points[i][0] = min(width - radii[i] - 6, max(radii[i] + 6, points[i][0]))
+            points[i][1] = min(height - radii[i] - 6, max(radii[i] + 6, points[i][1]))
+
         # Separation, twice, because one pass can push a disc into a third one.
         for _ in range(2):
             for a in range(n):
@@ -539,7 +558,7 @@ def _pack_discs(radii: list, edges: list, width: float, height: float) -> list:
                     # 31 communities from 19, and at 14 units apart only 88% of skills sat
                     # nearer their own community's centre than any other's - which makes
                     # colouring by community say less than it claims.
-                    want = radii[a] + radii[b] + 24.0
+                    want = radii[a] + radii[b] + 36.0
                     if d < want:
                         if d < 1e-9:
                             dx, dy, d = 1.0 + (a % 3), 0.5 + (b % 3), 1.0
@@ -548,10 +567,109 @@ def _pack_discs(radii: list, edges: list, width: float, height: float) -> list:
                         points[a][1] -= dy / d * push
                         points[b][0] += dx / d * push
                         points[b][1] += dy / d * push
-        for i in range(n):
-            points[i][0] = min(width - radii[i] - 6, max(radii[i] + 6, points[i][0]))
-            points[i][1] = min(height - radii[i] - 6, max(radii[i] + 6, points[i][1]))
     return points
+
+
+def _community_extents(points: dict, communities: list) -> list:
+    """(centre x, centre y, radius) for each community on the given coordinates."""
+    out = []
+    for mem in communities:
+        cx = math.fsum(points[n][0] for n in mem) / len(mem)
+        cy = math.fsum(points[n][1] for n in mem) / len(mem)
+        out.append((cx, cy, max(math.dist(points[n], (cx, cy)) for n in mem)))
+    return out
+
+
+def _separate_community_extents(out: dict, members: dict, width: float, height: float,
+                                gap: float = 1.0, passes: int = 8) -> None:
+    """Translate whole communities apart until their measured extents do not touch.
+
+    `_pack_discs` guarantees the gap before the global fit and the final node
+    separation. Both can grow a community's measured extent afterwards, so this
+    last pass works on the coordinates that are actually written. It translates
+    every member together, which leaves the node gaps inside the community
+    untouched.
+    """
+    communities = [list(m) for m in members.values() if len(m) > 1]
+    for _ in range(passes):
+        extents = _community_extents(out, communities)
+        moved = False
+        for a in range(len(communities)):
+            ax, ay, ar = extents[a]
+            for b in range(a + 1, len(communities)):
+                bx, by, br = extents[b]
+                dx, dy = bx - ax, by - ay
+                d = math.hypot(dx, dy)
+                if d < 1e-9:
+                    # Coincident centres have no direction to separate along.
+                    # Pick a deterministic one from the pair so the pass cannot
+                    # sit still for eight iterations and write an overlap.
+                    angle = (a + 1) * GOLDEN_ANGLE + (b + 1) * GOLDEN_RATIO
+                    dx, dy = math.cos(angle), math.sin(angle)
+                    d = 1.0
+                ux, uy = dx / d, dy / d
+                want = ar + br + gap
+                if d >= want:
+                    continue
+                push = (want - d) / 2.0
+                for sign, mem in ((-1.0, communities[a]), (1.0, communities[b])):
+                    lo_x = min(out[n][0] for n in mem)
+                    hi_x = max(out[n][0] for n in mem)
+                    lo_y = min(out[n][1] for n in mem)
+                    hi_y = max(out[n][1] for n in mem)
+                    tx = max(4.0 - lo_x, min(width - 4.0 - hi_x, sign * ux * push))
+                    ty = max(4.0 - lo_y, min(height - 4.0 - hi_y, sign * uy * push))
+                    for n in mem:
+                        out[n][0] += tx
+                        out[n][1] += ty
+                moved = True
+        if not moved:
+            return
+
+
+def _layout_ok(points: dict, members: dict) -> bool:
+    """Both guarantees on the rounded coordinates that are written to the page."""
+    keys = sorted(points)
+    for i in range(len(keys)):
+        pi = points[keys[i]]
+        for j in range(i + 1, len(keys)):
+            if math.dist(pi, points[keys[j]]) < MIN_GAP:
+                return False
+    communities = [list(m) for m in members.values() if len(m) > 1]
+    extents = _community_extents(points, communities)
+    for a in range(len(extents)):
+        ax, ay, ar = extents[a]
+        for b in range(a + 1, len(extents)):
+            bx, by, br = extents[b]
+            if math.hypot(bx - ax, by - ay) < ar + br:
+                return False
+    return True
+
+
+def _settle_layout(points: dict, members: dict, width: float, height: float,
+                   rounds: int = 8) -> None:
+    """Alternate community and node separation until both guarantees hold.
+
+    Translating a community can bring two of its nodes too close to a neighbour,
+    and separating nodes can grow a community's extent back into another. The two
+    constraints have to be settled together, on the rounded coordinates that are
+    written to the page.
+    """
+    keys = sorted(points)
+    for _ in range(rounds):
+        _separate_community_extents(points, members, width, height, gap=2.0)
+        pts = [points[k] for k in keys]
+        _separate(pts, min_dist=MIN_GAP + 0.6, passes=40)
+        for k, pt in zip(keys, pts):
+            points[k] = [
+                round(min(width - 4.0, max(4.0, pt[0])), 1),
+                round(min(height - 4.0, max(4.0, pt[1])), 1),
+            ]
+        if _layout_ok(points, members):
+            return
+    raise RuntimeError(
+        "community and node separation did not converge on the rounded coordinates"
+    )
 
 
 def layout(graph: dict, comm: dict, rows_by_key: dict,
@@ -610,9 +728,11 @@ def layout(graph: dict, comm: dict, rows_by_key: dict,
     edges_between = [
         (i, j, w / 6.0) for (i, j), w in sorted(between.items())
     ]
-    centres = _pack_discs(radii, edges_between, width, height)
-
-    placed: dict = {}
+    # Relax each community before packing it. The nominal sqrt(area) radius is only an
+    # allocation hint; attraction can move a member farther from the community centroid.
+    # Packing that hint and then measuring the actual extents allowed the extents to overlap.
+    local_points: dict = {}
+    pack_radii = []
     for c in order:
         mine = sorted(linked[c], key=lambda n: (-degree[n], n))
         local_index = {n: i for i, n in enumerate(mine)}
@@ -646,19 +766,20 @@ def layout(graph: dict, comm: dict, rows_by_key: dict,
         # Clamping can push two nodes back together on the rim, so separate once more
         # and accept a slightly larger disc rather than an overlap.
         _separate(pts, min_dist=MIN_GAP, passes=4)
+        local_cx = math.fsum(pt[0] for pt in pts) / len(pts)
+        local_cy = math.fsum(pt[1] for pt in pts) / len(pts)
+        pts = [[pt[0] - local_cx, pt[1] - local_cy] for pt in pts]
+        local_points[c] = (mine, local_index, pts)
+        pack_radii.append(max(math.hypot(*pt) for pt in pts))
+
+    centres = _pack_discs(pack_radii, edges_between, width, height)
+    placed: dict = {}
+    for c in order:
+        mine, local_index, pts = local_points[c]
         cx0, cy0 = centres[index[c]]
         for n in mine:
             px, py = pts[local_index[n]]
             placed[n] = [cx0 + px, cy0 + py]
-
-    # One last pass over everything. Two discs that end up touching can still put a
-    # node from each within a few units of the other, which no per-community pass can
-    # see because neither community knows about the other.
-    keys = sorted(placed)
-    pts = [placed[k] for k in keys]
-    _separate(pts, min_dist=MIN_GAP, passes=4)
-    for k, pt in zip(keys, pts):
-        placed[k] = pt
 
     # Fit what has been placed, then put the unconnected skills outside it.
     xs = [p[0] for p in placed.values()] or [0.0]
@@ -706,12 +827,15 @@ def layout(graph: dict, comm: dict, rows_by_key: dict,
             round(min(width - 4.0, max(4.0, pt[0])), 1),
             round(min(height - 4.0, max(4.0, pt[1])), 1),
         ]
-    _separate(pts, min_dist=MIN_GAP + 0.3, passes=8)
-    for k, pt in zip(keys, pts):
-        out[k] = (
-            round(min(width - 4.0, max(4.0, pt[0])), 1),
-            round(min(height - 4.0, max(4.0, pt[1])), 1),
-        )
+    # At 757 nodes the final separation did not converge in 20 passes: the closest
+    # pair was still 14.9186 before the write, below the 15.0 guarantee. 80 passes is
+    # a convergence cap, not a looser threshold; the target stays MIN_GAP + 0.6.
+    _separate(pts, min_dist=MIN_GAP + 0.6, passes=80)
+    community_members = linked
+    final = {k: [pt[0], pt[1]] for k, pt in zip(keys, pts)}
+    _settle_layout(final, community_members, width, height)
+    for k in keys:
+        out[k] = (final[k][0], final[k][1])
 
     return {
         "pos": out,
@@ -744,7 +868,7 @@ def load_domains(site_dir: Path) -> dict:
     }
 
 
-def agreement(comm: dict, rows: list, spec: dict, degree: dict = None) -> dict:
+def agreement(comm: dict, rows: list, spec: dict, degree: Optional[dict] = None) -> dict:
     """Majority-label purity of the detected communities against the declared domains.
 
     Not "agreement", which is what this was called and what it is not. A detected community
@@ -809,7 +933,7 @@ def agreement(comm: dict, rows: list, spec: dict, degree: dict = None) -> dict:
             )
 
     def entropy(counter):
-        return -sum(
+        return -math.fsum(
             (v / n) * math.log(v / n) for v in counter.values() if v
         )
 
@@ -880,7 +1004,7 @@ def label_box(
     `font` matters: the community names are drawn larger than the skill names, and computing
     both at the smaller size reserved the community boxes a fifth too narrow.
     """
-    w = font * sum(CHAR_W.get(c, CHAR_W_FALLBACK) for c in name)
+    w = font * math.fsum(CHAR_W.get(c, CHAR_W_FALLBACK) for c in name)
     if anchor == "start":
         x0 = x
     elif anchor == "end":
@@ -924,7 +1048,12 @@ def place_community_labels(
             break
         mine = members[cid]
         label = labels[cid]
-        cx = sum(pos[m][0] for m in mine) / len(mine)
+        # math.fsum, not builtin sum(): 3.12 sums floats with Neumaier
+        # compensation and can differ from 3.10's naive addition in the last
+        # ulp — enough to flip a x.x5 rounding in the emitted label and fail
+        # the reproducibility gate on whatever Python the runner installs.
+        # fsum is exactly rounded, so every version computes the same centre.
+        cx = math.fsum(pos[m][0] for m in mine) / len(mine)
         top = min(pos[m][1] for m in mine)
         bottom = max(pos[m][1] for m in mine)
         options = [
@@ -954,7 +1083,7 @@ def place_labels(
     radius: dict,
     want: int,
     frame: tuple = (0.0, 0.0, FRAME[0], FRAME[1]),
-    reserved: list = None,
+    reserved: Optional[list] = None,
 ) -> dict:
     """Choose which names to draw unasked, and where, so that none of them collide.
 

@@ -57,15 +57,20 @@ another LLM executes.
 This is the part that is easy to get wrong, so it is mechanised. Do not copy files in by
 hand.
 
+Follow [vendor-import](skills/engineering/vendor-import/SKILL.md) for the end-to-end
+procedure: upstream inspection, name collisions, mapping for flat and nested layouts, the
+evidence to collect and the reviews. The steps below are the contract it enforces.
+
 1. Add a source to [`skills/vendor.manifest.json`](./skills/vendor.manifest.json) with the
-   upstream repository, the author, the licence, the licence file path, the destination
+   upstream repository, the author, the licence, the licence file path (or the
+   `license_evidence_path` when upstream ships no standalone licence file), the destination
    directory, and an `exclude_reasons` entry for anything you leave out.
 
    **Check the upstream links before you assume `skills/` is self-contained.** A source
    declares a list of `paths`, not one subdirectory, because that assumption already failed
-   once: job-hunt-skills has 47 links from its skills into a sibling `guides/` directory and
-   more into `templates/`. Map every subtree the skills link into, at the same relative
-   distance, and the links keep resolving. Use `kind: "skill-collection"` for a directory of
+   once: job-hunt-skills has 14 links from its skills into a sibling `guides/` directory,
+   and its bundled state-layer contracts read the templates by path. Map every subtree the
+   skills link into, at the same relative distance, and the links keep resolving. Use `kind: "skill-collection"` for a directory of
    skill directories and `kind: "support"` for a subtree that is only linked into.
 
    Verify it afterwards. Every relative Markdown link inside the vendored tree must resolve:
@@ -81,15 +86,20 @@ hand.
    `docs/link-check-exemptions.json` rather than loosening the checker.
 
 2. Run `python3 scripts/sync_vendor.py --sync`. That imports the tree, writes a
-   `PROVENANCE.md` into every skill directory, copies the upstream licence verbatim to
+   `PROVENANCE.md` into every skill directory, copies the upstream licence (or the recorded
+   declaration when there is no licence file) verbatim to
    `LICENSE.upstream`, regenerates the collection's `ATTRIBUTION.md`, and rewrites
    `THIRD_PARTY_NOTICES.md`.
 3. Run `python3 scripts/generate_index.py --write`.
 4. Commit the manifest change and the generated result together.
 
-An import without a licence, a named author and a commit-pinned source link does not get merged.
+An import without a licence (or recorded licence evidence), a named author and a commit-pinned
+source link does not get merged.
 That is not a formality. This repository is public and MIT, and redistributing someone's work
 without attribution is the one mistake here that cannot be quietly fixed later.
+
+Licence evidence is not licence verification. It records what upstream published and labels it
+as a declaration; it does not prove upstream had the right to license the content.
 
 It has already happened once. Eighteen skills derived from
 [mattpocock/skills](https://github.com/mattpocock/skills) say in their own text that Matt

@@ -3,7 +3,6 @@
   "source": "job-hunt",
   "paths": [
     "guides",
-    "scripts",
     "skills/_shared",
     "skills/claim-check",
     "skills/company-research",
@@ -12,6 +11,7 @@
     "skills/interview-coach",
     "skills/interviewing",
     "skills/linkedin-optimizer",
+    "skills/opportunity-evaluator",
     "skills/proof-asset-creator",
     "skills/resume-auditor",
     "skills/resume-builder",

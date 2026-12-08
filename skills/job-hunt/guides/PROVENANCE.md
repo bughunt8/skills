@@ -7,11 +7,11 @@ This directory is vendored, unmodified, from an upstream project. Do not edit it
 | Field | Value |
 | --- | --- |
 | Upstream project | [job-hunt-skills](https://github.com/Remotivated/job-hunt-skills) |
-| Upstream path | `guides` |
-| Pinned commit | [`74fe9165e1eb`](https://github.com/Remotivated/job-hunt-skills/commit/74fe9165e1eb5c7f6052bf665a54c5cfb81e0960) |
-| Permalink | https://github.com/Remotivated/job-hunt-skills/tree/74fe9165e1eb5c7f6052bf665a54c5cfb81e0960/guides |
+| Upstream path | `plugins/job-hunt-skills/guides` |
+| Pinned commit | [`51e827c5850a`](https://github.com/Remotivated/job-hunt-skills/commit/51e827c5850ae61c6129c4c2888f242ffcf84535) |
+| Permalink | https://github.com/Remotivated/job-hunt-skills/tree/51e827c5850ae61c6129c4c2888f242ffcf84535/plugins/job-hunt-skills/guides |
 | Original author | Remotivated |
-| Upstream licence | MIT, plus OFL-1.1 |
+| Upstream licence | MIT |
 | Licence copy | [`../LICENSE.upstream`](../LICENSE.upstream) |
 | Full attribution | [`../ATTRIBUTION.md`](../ATTRIBUTION.md) |
 | Content kind | support files, linked to by the skills |

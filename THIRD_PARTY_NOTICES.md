@@ -2,9 +2,10 @@
 
 # Third-party notices
 
-This repository redistributes work from the projects below. Each entry keeps its original
-licence, its original copyright, and a link back to the source. Nothing here changes the
-licence of the original work.
+This repository redistributes work from the projects below. Each entry records the licence
+status its upstream reports, its recorded author, and a link back to the source. A notice
+records the upstream declaration; it does not verify the upstream's right to license the
+work. Nothing here changes the licence of the original work.
 
 Two tiers, because they carry different guarantees.
 
@@ -12,21 +13,52 @@ Two tiers, because they carry different guarantees.
 
 Declared in [`skills/vendor.manifest.json`](./skills/vendor.manifest.json), imported by
 [`scripts/sync_vendor.py`](./scripts/sync_vendor.py), pinned to a full commit, and
-refreshed at least every two weeks. Provenance presence is enforced on every pull request.
+checked at least every two weeks. Branch-tracking sources can refresh automatically; immutable
+commit references require a reviewed manual pin update. Provenance presence is enforced on every pull request.
 
 | Upstream project | Author | Licence | Vendored to | Pinned commit | Attribution |
 | --- | --- | --- | --- | --- | --- |
-| [pstack](https://github.com/backnotprop/pstack) | Lauren Tan (@backnotprop, "poteto") | MIT | `skills/pstack/` | [`124f622bcaea`](https://github.com/backnotprop/pstack/commit/124f622bcaeac490e7e9dac6af83f3ef9611d554) | [ATTRIBUTION.md](./skills/pstack/ATTRIBUTION.md) |
-| [job-hunt-skills](https://github.com/Remotivated/job-hunt-skills) | Remotivated | MIT, plus OFL-1.1 | `skills/job-hunt/` | [`74fe9165e1eb`](https://github.com/Remotivated/job-hunt-skills/commit/74fe9165e1eb5c7f6052bf665a54c5cfb81e0960) | [ATTRIBUTION.md](./skills/job-hunt/ATTRIBUTION.md) |
-| [i-have-adhd](https://github.com/ayghri/i-have-adhd) | Ayoub Ghriss (@ayghri) | MIT | `skills/i-have-adhd/` | [`839872f9d1cd`](https://github.com/ayghri/i-have-adhd/commit/839872f9d1cd634fed642b4589ce7226199cc15f) | [ATTRIBUTION.md](./skills/i-have-adhd/ATTRIBUTION.md) |
-
-### Secondary licences inside those imports
-
-An MIT upstream can still redistribute files under a different licence. These are they.
-
-| Files | Licence | Copyright | Licence text |
-| --- | --- | --- | --- |
-| `skills/job-hunt/templates/fonts/*.ttf` | OFL-1.1 | Copyright 2022 The Gelasio Project Authors (https://github.com/SorkinType/Gelasio) | [`skills/job-hunt/LICENSE.fonts-OFL-1.1.txt`](./skills/job-hunt/LICENSE.fonts-OFL-1.1.txt) |
+| [OpenHeart](https://github.com/AhmadHassan-BTed/OpenHeart) | Ahmad Hassan (B-Ted); copyright notice: OpenHeart Contributors | MIT | `skills/engineering/openheart-analysis/references/upstream/` | [`0bf962fc06e9`](https://github.com/AhmadHassan-BTed/OpenHeart/commit/0bf962fc06e975e9ea7610242b8997b1391fec05) | [ATTRIBUTION.md](./skills/engineering/openheart-analysis/references/upstream/ATTRIBUTION.md) |
+| [pstack](https://github.com/backnotprop/pstack) | Lauren Tan (@backnotprop, "poteto") | MIT | `skills/pstack/` | [`f9979ee91521`](https://github.com/backnotprop/pstack/commit/f9979ee91521d0aaeadf7354f0b15c08f8a231fe) | [ATTRIBUTION.md](./skills/pstack/ATTRIBUTION.md) |
+| [job-hunt-skills](https://github.com/Remotivated/job-hunt-skills) | Remotivated | MIT | `skills/job-hunt/` | [`51e827c5850a`](https://github.com/Remotivated/job-hunt-skills/commit/51e827c5850ae61c6129c4c2888f242ffcf84535) | [ATTRIBUTION.md](./skills/job-hunt/ATTRIBUTION.md) |
+| [i-have-adhd](https://github.com/ayghri/i-have-adhd) | Ayoub Ghriss (@ayghri) | MIT | `skills/i-have-adhd/` | [`cac5dd3efd9e`](https://github.com/ayghri/i-have-adhd/commit/cac5dd3efd9edbc241056c5059e0d7cf6da89311) | [ATTRIBUTION.md](./skills/i-have-adhd/ATTRIBUTION.md) |
+| [Addy Osmani SDD reference](https://github.com/addyosmani/agent-skills) | Addy Osmani | MIT | `docs/reference-sources/addyosmani-sdd/` | [`a06bc63b3f8b`](https://github.com/addyosmani/agent-skills/commit/a06bc63b3f8b829c14b0bbf53d99fefc39d58092) | [ATTRIBUTION.md](./docs/reference-sources/addyosmani-sdd/ATTRIBUTION.md) |
+| [Matt Pocock ask-matt](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/ask-matt/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/ask-matt/ATTRIBUTION.md) |
+| [Matt Pocock diagnosing-bugs](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/diagnosing-bugs/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/diagnosing-bugs/ATTRIBUTION.md) |
+| [Matt Pocock grill-with-docs](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/grill-with-docs/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/grill-with-docs/ATTRIBUTION.md) |
+| [Matt Pocock triage](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/triage/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/triage/ATTRIBUTION.md) |
+| [Matt Pocock improve-codebase-architecture](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/improve-codebase-architecture/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/improve-codebase-architecture/ATTRIBUTION.md) |
+| [Matt Pocock setup-matt-pocock-skills](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/setup-matt-pocock-skills/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/setup-matt-pocock-skills/ATTRIBUTION.md) |
+| [Matt Pocock tdd](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/tdd/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/tdd/ATTRIBUTION.md) |
+| [Matt Pocock to-spec](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/to-spec/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/to-spec/ATTRIBUTION.md) |
+| [Matt Pocock to-tickets](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/to-tickets/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/to-tickets/ATTRIBUTION.md) |
+| [Matt Pocock wayfinder](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/wayfinder/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/wayfinder/ATTRIBUTION.md) |
+| [Matt Pocock implement](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/implement/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/implement/ATTRIBUTION.md) |
+| [Matt Pocock implement-spec](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/implement-spec/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/implement-spec/ATTRIBUTION.md) |
+| [Matt Pocock prototype](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/prototype/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/prototype/ATTRIBUTION.md) |
+| [Matt Pocock research](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/research/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/research/ATTRIBUTION.md) |
+| [Matt Pocock domain-modeling](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/domain-modeling/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/domain-modeling/ATTRIBUTION.md) |
+| [Matt Pocock codebase-design](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/codebase-design/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/codebase-design/ATTRIBUTION.md) |
+| [Matt Pocock code-review](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/code-review/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/code-review/ATTRIBUTION.md) |
+| [Matt Pocock pr](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/pr/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/pr/ATTRIBUTION.md) |
+| [Matt Pocock retro](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/retro/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/retro/ATTRIBUTION.md) |
+| [Matt Pocock wizard](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/wizard/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/engineering/wizard/ATTRIBUTION.md) |
+| [Matt Pocock grill-me](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/productivity/grill-me/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/productivity/grill-me/ATTRIBUTION.md) |
+| [Matt Pocock grilling](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/productivity/grilling/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/productivity/grilling/ATTRIBUTION.md) |
+| [Matt Pocock handoff](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/productivity/handoff/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/productivity/handoff/ATTRIBUTION.md) |
+| [Matt Pocock teach](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/productivity/teach/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/productivity/teach/ATTRIBUTION.md) |
+| [Matt Pocock to-questionnaire](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/productivity/to-questionnaire/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/productivity/to-questionnaire/ATTRIBUTION.md) |
+| [Matt Pocock wait-what](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/productivity/wait-what/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/productivity/wait-what/ATTRIBUTION.md) |
+| [Matt Pocock writing-for-agents](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/productivity/writing-for-agents/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./skills/productivity/writing-for-agents/ATTRIBUTION.md) |
+| [Matt Pocock invocation policy reference](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `docs/reference-sources/mattpocock-invocation/` | [`24fe0ef7737e`](https://github.com/mattpocock/skills/commit/24fe0ef7737efae15c87225755e9f6f5965e4888) | [ATTRIBUTION.md](./docs/reference-sources/mattpocock-invocation/ATTRIBUTION.md) |
+| [HumanLayer show-me credit license](https://github.com/humanlayer/skills) | HumanLayer and contributors; show-me credited to Dex Horthy | MIT | `docs/reference-sources/humanlayer-pr-credit/` | [`4d69d20f6e9b`](https://github.com/humanlayer/skills/commit/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329) | [ATTRIBUTION.md](./docs/reference-sources/humanlayer-pr-credit/ATTRIBUTION.md) |
+| [financeskills](https://github.com/GAJETOso/financeskills) | Ayotunde Oso (@GAJETOso), KOMVIA | MIT | `skills/financeskills/` | [`b0c6239e339c`](https://github.com/GAJETOso/financeskills/commit/b0c6239e339c1865c54bd2bb4cd4c1974120f1b8) | [ATTRIBUTION.md](./skills/financeskills/ATTRIBUTION.md) |
+| [gtm-skills](https://github.com/LeadMagic/gtm-skills) | LeadMagic LLC | MIT | `skills/gtm-skills/` | [`2b7ec0f9e704`](https://github.com/LeadMagic/gtm-skills/commit/2b7ec0f9e7044f46e4c77b536f486303fd863e28) | [ATTRIBUTION.md](./skills/gtm-skills/ATTRIBUTION.md) |
+| [jev-skill](https://github.com/wuyoscar/jev-skill) | wuyoscar | MIT | `skills/jev-skill/` | [`86b19a2c9856`](https://github.com/wuyoscar/jev-skill/commit/86b19a2c9856cc908ad29b5cf02ff1c4e7323c09) | [ATTRIBUTION.md](./skills/jev-skill/ATTRIBUTION.md) |
+| [rederive](https://github.com/EricJujianZou/rederive) | Eric Zou | MIT | `skills/rederive/` | [`329f9c915944`](https://github.com/EricJujianZou/rederive/commit/329f9c915944272f4f63954220f5d00a5c342270) | [ATTRIBUTION.md](./skills/rederive/ATTRIBUTION.md) |
+| [McKinsey Problem Solving](https://github.com/succtorlin/mckinsey-problem-solving-skill) | Tony Zhang (succtorlin) | MIT | `skills/mckinsey-problem-solving/` | [`c87cac100072`](https://github.com/succtorlin/mckinsey-problem-solving-skill/commit/c87cac1000720bb135d87888e9d4db50bd6f0fa3) | [ATTRIBUTION.md](./skills/mckinsey-problem-solving/ATTRIBUTION.md) |
+| [McKinsey Research (Abdullah4AI)](https://github.com/Abdullah4AI/mckinsey-research) | Abdullah AlRashoudi (@Abdullah4AI) | MIT (declared; no upstream licence file) | `docs/reference-sources/abdullah-mckinsey-research/` | [`140ecedf5741`](https://github.com/Abdullah4AI/mckinsey-research/commit/140ecedf57414521bf55fc485e140d151cfb44fd) | [ATTRIBUTION.md](./docs/reference-sources/abdullah-mckinsey-research/ATTRIBUTION.md) |
+| [Skill Creator](https://github.com/anthropics/claude-plugins-official) | Anthropic | Apache-2.0 | `skills/engineering/skill-creator/` | [`0412be76f50a`](https://github.com/anthropics/claude-plugins-official/commit/0412be76f50ab4f4f8abff3753efa9269fbbca5b) | [ATTRIBUTION.md](./skills/engineering/skill-creator/ATTRIBUTION.md) |
 
 ## Tier 2: imported before the manifest existed
 
@@ -47,12 +79,12 @@ attribution file appears in the tree without a matching entry.
 | explainer-graphic | Silicon Valley Academy | MIT | `skills/productivity/explainer-graphic` | [LICENSE](./skills/productivity/explainer-graphic/LICENSE) |
 | [github-repository-setup](https://github.com/domelic/github-repository-setup) | Damir Omelic | MIT | `skills/engineering/github-repository-setup` | [ATTRIBUTION.md](./skills/engineering/github-repository-setup/ATTRIBUTION.md) |
 | [impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache-2.0 | `skills/engineering/impeccable` | [ATTRIBUTION.md](./skills/engineering/impeccable/ATTRIBUTION.md) |
-| loop-library | Forward Future | MIT | `skills/loop-library` | [LICENSE](./skills/loop-library/LICENSE) |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/ask-matt`, `skills/engineering/caveman`, `skills/engineering/code-review` and 15 more | [MATTPOCOCK_SKILLS_ATTRIBUTION.md](./skills/engineering/MATTPOCOCK_SKILLS_ATTRIBUTION.md) |
+| [loop-library](https://github.com/Forward-Future/loop-library) | Forward Future | MIT | `skills/loop-library` | [LICENSE](./skills/loop-library/LICENSE) |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock (@mattpocock) | MIT | `skills/engineering/caveman`, `skills/engineering/write-a-skill`, `docs/migrations/matt-v1.3.1/legacy` | [MATTPOCOCK_SKILLS_ATTRIBUTION.md](./skills/engineering/MATTPOCOCK_SKILLS_ATTRIBUTION.md) |
 | playwright-pro | Reza Rezvani | MIT | `skills/engineering-team/playwright-pro` | [LICENSE](./skills/engineering-team/playwright-pro/LICENSE) |
 | [prd-generator](https://github.com/jamesrochabrun/skills) | James Rochabrun | MIT | `skills/productivity/agile-prd-creator` | [ATTRIBUTION.md](./skills/productivity/agile-prd-creator/ATTRIBUTION.md) |
 | self-improving-agent | Reza Rezvani | MIT | `skills/engineering-team/self-improving-agent` | [LICENSE](./skills/engineering-team/self-improving-agent/LICENSE) |
-| skillopt-sleep | Microsoft Corporation | MIT | `skills/engineering/skillopt-sleep` | [LICENSE](./skills/engineering/skillopt-sleep/LICENSE) |
+| [skillopt-sleep](https://github.com/microsoft/SkillOpt) | Microsoft Corporation | MIT | `skills/engineering/skillopt-sleep` | [LICENSE](./skills/engineering/skillopt-sleep/LICENSE) |
 | [stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Labs and contributors | Apache-2.0 | `skills/design/stitch-code-to-design`, `skills/design/stitch-design-md`, `skills/design/stitch-enhance-prompt` and 11 more | [ATTRIBUTION.md](./skills/design/stitch-design-md/ATTRIBUTION.md) |
 | [taste-skill and derivatives](https://github.com/Leonxlnx/taste-skill) | Leonxlnx | MIT | `skills/design/brandkit`, `skills/design/brutalist-skill`, `skills/design/gpt-tasteskill` and 10 more | [ATTRIBUTION.md](./skills/design/taste-skill/ATTRIBUTION.md) |
 | [togaf-advisor](https://github.com/bhubanmm/togaf-advisor) | Bhuban | MIT | `skills/engineering/togaf-advisor` | [ATTRIBUTION.md](./skills/engineering/togaf-advisor/ATTRIBUTION.md) |
