@@ -8,8 +8,8 @@ This directory is vendored, unmodified, from an upstream project. Do not edit it
 | --- | --- |
 | Upstream project | [pstack](https://github.com/backnotprop/pstack) |
 | Upstream path | `skills/principle-model-the-domain` |
-| Pinned commit | [`18e0e908a135`](https://github.com/backnotprop/pstack/commit/18e0e908a13553b0e58d065ab26dbc9a972ec8ba) |
-| Permalink | https://github.com/backnotprop/pstack/tree/18e0e908a13553b0e58d065ab26dbc9a972ec8ba/skills/principle-model-the-domain |
+| Pinned commit | [`f9979ee91521`](https://github.com/backnotprop/pstack/commit/f9979ee91521d0aaeadf7354f0b15c08f8a231fe) |
+| Permalink | https://github.com/backnotprop/pstack/tree/f9979ee91521d0aaeadf7354f0b15c08f8a231fe/skills/principle-model-the-domain |
 | Original author | Lauren Tan (@backnotprop, "poteto") |
 | Upstream licence | MIT |
 | Licence copy | [`../LICENSE.upstream`](../LICENSE.upstream) |

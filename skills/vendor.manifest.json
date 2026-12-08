@@ -73,8 +73,8 @@
       "license": "MIT",
       "license_path": "LICENSE",
       "ref": "main",
-      "pinned_commit": "18e0e908a13553b0e58d065ab26dbc9a972ec8ba",
-      "pinned_at": "2026-08-25",
+      "pinned_commit": "f9979ee91521d0aaeadf7354f0b15c08f8a231fe",
+      "pinned_at": "2026-12-08",
       "dest": "skills/pstack",
       "paths": [
         {
@@ -88,13 +88,19 @@
             "tdd",
             "teach",
             "reflect",
-            "bro"
+            "bro",
+            "poteto-help",
+            "ketchup",
+            "ketchup-video"
           ],
           "exclude_reasons": {
             "tdd": "Frontmatter name collides with the local skills/engineering/tdd. The local skill is the canonical one for this repository.",
             "teach": "Frontmatter name collides with the local skills/productivity/teach.",
             "reflect": "Frontmatter name collides with the local skills/productivity/reflect/skills/reflect.",
-            "bro": "Requires the external backnotprop/bro repository at runtime. Out of scope for an offline-first skills library; add it as its own manifest source if that dependency is ever accepted."
+            "bro": "Requires the external backnotprop/bro repository at runtime. Out of scope for an offline-first skills library; add it as its own manifest source if that dependency is ever accepted.",
+            "poteto-help": "Navigation skill whose links point at upstream's docs/guide and at the four skills this source already excludes, so the vendored copy would ship with dangling links. The vendored tree sits one directory deeper than upstream, so mapping docs/guide would not make those links resolve. Add it back once the targets are mapped or exempted.",
+            "ketchup": "Links to the excluded bro skill, which needs the external backnotprop/bro repository at runtime. Same reason bro itself is excluded.",
+            "ketchup-video": "Variant of the excluded ketchup skill: its whole procedure is to follow ketchup and render the result as a video. It cannot run without ketchup, which needs the external backnotprop/bro repository."
           }
         }
       ],
@@ -162,8 +168,8 @@
       "license": "MIT",
       "license_path": "LICENSE",
       "ref": "main",
-      "pinned_commit": "4092de07ce3ed88389d77c0d623b7af89b40ac0e",
-      "pinned_at": "2026-09-15",
+      "pinned_commit": "cac5dd3efd9edbc241056c5059e0d7cf6da89311",
+      "pinned_at": "2026-12-08",
       "dest": "skills/i-have-adhd",
       "paths": [
         {

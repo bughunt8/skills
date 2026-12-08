@@ -40,7 +40,7 @@ jobs:
       # The schedule runs this file from the default branch, but the pins and the
       # pull request base live on staging. A main checkout would open a pull
       # request that reverts every change staging has and main does not.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: staging
           fetch-depth: 0
@@ -49,7 +49,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
@@ -114,7 +114,7 @@ jobs:
 
       - name: Scan the full history with gitleaks
         if: steps.rebuild.outputs.changed == 'true'
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -190,7 +190,7 @@ jobs:
           WORKSPACE_EVIDENCE_DIR: ${{ runner.temp }}/graph-workspace-evidence
         run: node scripts/check-workspace-publish.mjs
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && steps.rebuild.outputs.changed == 'true' }}
         with:
           name: playwright-report
@@ -295,7 +295,7 @@ jobs:
 
       - name: Open or update the pull request
         if: steps.rebuild.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: automation/site-refresh-sources
